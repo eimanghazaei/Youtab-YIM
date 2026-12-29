@@ -1,0 +1,12 @@
+{
+  "language": "fa",
+  "text": "۵۰۰ یورو پرداخت نکن",
+  "intent": "payment",
+  "entities": {
+    "amount": "500.00",
+    "currency": "EUR"
+  },
+  "constraints": {
+    "prohibited": true
+  }
+}

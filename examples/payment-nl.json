@@ -1,0 +1,12 @@
+{
+  "language": "nl",
+  "text": "Betaal geen 500 euro",
+  "intent": "payment",
+  "entities": {
+    "amount": "500.00",
+    "currency": "EUR"
+  },
+  "constraints": {
+    "prohibited": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "intents": [
+    {"id":"invoice.search","required":["payment_status","period"]},
+    {"id":"finance.sum","required":[]},
+    {"id":"report.generate","required":["format"]},
+    {"id":"message.send","required":["recipient_role"],"optional":["recipient_identity"],"approval":true},
+    {"id":"payment","required":["amount","currency"],"optional":["source"]},
+    {"id":"reminder.create","required":["date","hour","recipient"],"optional":["am_or_pm"]}
+  ]
+}

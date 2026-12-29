@@ -1,0 +1,12 @@
+{
+  "language": "en",
+  "text": "Do not pay 500 euros",
+  "intent": "payment",
+  "entities": {
+    "amount": "500.00",
+    "currency": "EUR"
+  },
+  "constraints": {
+    "prohibited": true
+  }
+}
