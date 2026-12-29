@@ -1,8 +1,8 @@
 # Youtab Intent Model | شروع از اینجا
 
-[English design](DESIGN-18-EN.md) · [Architecture](ARCHITECTURE.en.md) · [Roadmap](ROADMAP.en.md) · [Codex](CODEX-START.en.md) · [مجوز فارسی](LICENSE.fa.md) · [امنیت](.github/SECURITY.fa.md)
+[English design](DESIGN-18.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Codex](CODEX-START.md) · [مجوز فارسی](LICENSE-FA.md) · [امنیت](.github/SECURITY-FA.md)
 
-[English README](README.en.md) · [English instructions](AGENTS.en.md) · [English task list](TODO.en.md)
+[English README](README.md) · [English instructions](AGENTS.md) · [English task list](TODO.md)
 
 **Copyright © 2026 Youtab B.V. All rights reserved.** [Proprietary license](LICENSE).
 
@@ -23,15 +23,17 @@ YIM is an offline Rust research project for Persian, Dutch and English speech an
 ## ترتیب مطالعه
 
 1. [متن کامل طرح، مثال‌ها، اهداف و منابع](DESIGN-18-FA.md) شامل ۱۸ بخش و جمع‌بندی. ارجاعات چت به پیوند و فرمول‌ها به Markdown تبدیل شده‌اند.
-2. [معماری اجرایی و اصلاحات](ARCHITECTURE.md) برای تفسیر تصمیم‌های جدید مقدم است.
-3. [مسیر ساخت](ROADMAP.md) و [فهرست کار](TODO.md) برای پیگیری اجرا.
-4. [دستور شروع Codex](CODEX-START.md) را در پروژه به Codex بده.
+2. [معماری اجرایی و اصلاحات](ARCHITECTURE-FA.md) برای تفسیر تصمیم‌های جدید مقدم است.
+3. [مسیر ساخت](ROADMAP-FA.md) و [فهرست کار](TODO-FA.md) برای پیگیری اجرا.
+4. [دستور شروع Codex](CODEX-START-FA.md) را در پروژه به Codex بده.
 
 فقط در ریشه تعیین‌شده پروژه کار کن. نام YIM موقت است. هیچ وابستگی به سیمرغ یا LLM عمومی ایجاد نکن. فارسی، هلندی و انگلیسی هم‌اولویت‌اند. دامنه استدلال درباره مسائل تازه محدود است و خروجی ناشناخته پذیرفته می‌شود. هیچ نمره‌ای بدون اندازه‌گیری تأیید نشود.
 
 ## وضعیت فعلی
 
-قراردادهای سه‌زبانه و اعتبارسنجی محلی تکمیل شده‌اند. [شواهد M01](docs/M01.fa.md)، [مرجع عددی M02 و بررسی وزن‌ها](docs/M02.fa.md) و [تطبیق نسخه‌ها](docs/import.fa.md) را ببینید. متن بعدی سابقهٔ شروع پروژه است.
+نام پایه برای نسخهٔ انگلیسی است و نام هر نسخهٔ فارسی به `-FA.md` ختم می‌شود. [روش به‌روزرسانی دوزبانه](docs/translation-FA.md) و [نتیجهٔ اجزای گفتار](docs/M03-FA.md) را ببینید.
+
+قراردادهای سه‌زبانه و اعتبارسنجی محلی تکمیل شده‌اند. [شواهد M01](docs/M01-FA.md)، [مرجع عددی M02 و بررسی وزن‌ها](docs/M02-FA.md) و [تطبیق نسخه‌ها](docs/import-FA.md) را ببینید. متن بعدی سابقهٔ شروع پروژه است.
 
 ### سابقهٔ نسخهٔ ZIP
 

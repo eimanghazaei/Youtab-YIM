@@ -1,30 +1,30 @@
-# معماری اجرایی | مکمل طرح ۱۸ بخشی
+# Implementation architecture | Supplement to the 18-section design
 
-[English version](ARCHITECTURE.en.md)
+[فارسی](ARCHITECTURE-FA.md) · [English design](DESIGN-18.md)
 
-## مرزهای محصول
+## Product boundaries
 
-ورودی Request یکی از متن UTF-8 یا صوت با نرخ نمونه‌برداری معلوم است. زبان پیشنهادی، تاریخ مرجع، منطقه زمانی و سابقه مجاز اختیاری‌اند. هویت و مجوز از محیط مورد اعتماد می‌آیند. Training، inference و اجرای کنترل‌شده ماژول‌های یک پروژه Rust هستند. تشخیص و compile به‌خودی‌خود اثر خارجی ندارند.
+A Request contains either UTF-8 text or audio with a known sample rate. Suggested language, reference date, time zone and permitted history are optional. Identity and authorization come from a trusted environment. Training, inference and controlled execution are modules in one Rust project. Recognition and compilation have no external effects.
 
-## وزن و آموزش
+## Weights and training
 
-[مدل رسمی](https://huggingface.co/TelegramMessenger/TinyASR) · [Manifest](https://huggingface.co/TelegramMessenger/TinyASR/blob/main/checkpoints/manifest.json) · [آموزش](https://huggingface.co/TelegramMessenger/TinyASR/blob/main/train/README.md) · [اجرای مبنا](https://github.com/dkaraush/tinyasr)
+[Official model](https://huggingface.co/TelegramMessenger/TinyASR) · [Manifest](https://huggingface.co/TelegramMessenger/TinyASR/blob/main/checkpoints/manifest.json) · [Training](https://huggingface.co/TelegramMessenger/TinyASR/blob/main/train/README.md) · [Reference runtime](https://github.com/dkaraush/tinyasr)
 
-برای هر زبان، بسته را از روی زبان‌های اعلام‌شده پیدا کن. شناسه revision، مسیر فایل، SHA-256، نوع منشأ، مجوز هر جزء، config، tokenizer، ابعاد و dtype واقعی tensorها را ثبت کن. فایل model.safetensors تنها پس از تطبیق با منشأ آموزشی پذیرفته شود. model.dequantized.safetensors و تبدیل tzf مبنای آموزش نیستند. اگر اصل موجود نیست وضعیت همان زبان BLOCKED است. نام خانواده و تعداد پارامتر را از روی فایل بخوان.
+Find each pack by its declared languages. Record the revision, file path, SHA-256, origin, licenses of individual components, configuration, tokenizer, dimensions and actual tensor dtypes. Accept `model.safetensors` only after verifying training provenance. Both `model.dequantized.safetensors` and converted TZF files are excluded from training. Mark a language BLOCKED if its original is unavailable. Determine the family and parameter count from the files.
 
-مرجع اولیه با Encoder صوتی ثابت و Adapter قابل آموزش شروع می‌شود. برچسب هر نمونه شامل متن، زمان یا بازه، نیت‌ها، مقادیر، قیود، روابط و وضعیت است. داده‌های موازی و بازنویسی‌های یک سناریو را در یک split نگه دار. برای برچسب غایب loss را mask کن. با Encoder ثابت، loss رونویسی معیار پایش است. بازکردن لایه‌های آخر فقط در آزمایش کنترل‌شده با مقایسه WER و دقت معنایی. وضعیت optimizer، seed، sampler و نسخه داده را همراه وزن مادر ذخیره کن.
+Begin with a frozen speech encoder and a trainable adapter. Label each example with text, a timestamp or span, intents, values, constraints, relations and status. Keep parallel data and paraphrases of one scenario in the same split. Mask loss for missing labels. With a frozen encoder, monitor transcription loss. Only unfreeze the last layers in a controlled experiment comparing WER and semantic accuracy. Save optimizer state, seed, sampler and data version with the master weights.
 
-برآورد خام ۱۴۸ تا ۱۹۳ میلیون پارامتر در FP32 حدود ۵۹۲ تا ۷۷۲ مگابایت ده‌دهی فقط برای وزن‌هاست. گرادیان، optimizer، activation و cache جدا هستند. حافظه آموزش را با یک batch واقعی اندازه بگیر. در کمبود حافظه ابتدا طول دسته و microbatch را کم کن و از gradient accumulation استفاده کن.
+The rough estimate of 148–193 million parameters in FP32 requires about 592–772 decimal MB for weights alone. Gradients, optimizer, activations and caches require additional memory. Measure training memory on a real batch. Under memory pressure, reduce sequence length and microbatch size first and use gradient accumulation.
 
-## قرارداد استنتاج
+## Inference contract
 
-متن مستقیم از مسیر صوت عبور نمی‌کند. برای صوت، مسیر مستقیم و رونویسی با هم مقایسه شوند. partial فقط برای نمایش است. اختلاف روی مبلغ، نفی یا مخاطب به رفع ابهام منجر شود. بردار ۵۱۲بعدی برای بازیابی است. spanها، زمان صوت، مقدار خام و مقدار نوع‌دار برای استخراج حفظ شوند.
+Direct text bypasses the speech path. For speech, compare the direct and transcript paths. Partial results are for display only. Disagreement over an amount, negation or recipient requires clarification. Use the 512-dimensional vector for retrieval. Retain spans, audio times, raw values and typed values for extraction.
 
-SemanticIR شامل فهرست operation با شناسه یکتا، بازه شاهد، نیت، پارامترها، قیود، وابستگی و unresolved است. offset متن بر حسب بایت UTF-8 روی مرز نویسه و زمان صوت بر حسب میلی‌ثانیه است. رابطه چرخه‌ای، ارجاع ناموجود و نوع ناسازگار رد شود. وضعیت داخلی بخش ۱۴ در JSON با حروف کوچک ذخیره شود. UNDERSTOOD به تنهایی اجازه اجرا نیست.
+SemanticIR contains operations with unique IDs, evidence spans, intents, parameters, constraints, dependencies and unresolved fields. Text offsets are UTF-8 bytes at character boundaries. Audio times are milliseconds. Reject cycles, nonexistent references and incompatible types. Serialize the section 14 statuses in lowercase in JSON. UNDERSTOOD alone grants no permission to execute.
 
-## اصلاح مسیر اجرای بخش ۱۲
+## Section 12 execution correction
 
-پیکان مستقیم کنترل‌کننده به ابزار در تصویر آرشیوی مجوز اجرا نمی‌دهد. تنها ورودی executor باید یک عملیات معتبر مجاز باشد. نتیجه محاسبه هم حق اجرا ایجاد نمی‌کند.
+The direct controller-to-tool arrow in the archived diagram grants no permission to execute. The executor must accept only a validated, authorized operation. Calculation results also grant no permission.
 
 ```mermaid
 flowchart TD
@@ -37,8 +37,8 @@ flowchart TD
  F --> G[Verify receipt]
 ```
 
-سیاست را برای هر عملیات و منبع قبل از اثر بازبینی کن. تأیید را به هویت، پارامترها، نسخه قابلیت و انقضا متصل کن. تغییر مخاطب یا مبلغ تأیید قبلی را باطل می‌کند. در timeout با نتیجه نامعلوم، ابتدا رسید قبلی را جست‌وجو کن. جمع ارزهای متفاوت بدون قاعده تبدیل معتبر متوقف شود.
+Recheck policy for each operation and resource before producing an effect. Bind approval to identity, parameters, capability version and expiry. A change to the recipient or amount invalidates prior approval. If a timeout leaves the outcome unknown, look for a prior receipt first. Stop when adding different currencies without a valid conversion rule.
 
-## ارزیابی و گسترش
+## Evaluation and extension
 
-هر بسته زبان و نمایه قابلیت به نسخه Encoder، tokenizer و schema وابسته است. تعویض اتمی با نگهداری نسخه سازگار قبلی انجام شود. تغییر Encoder نیازمند بازسازی نمایه مربوط است. زمان سرد، گرم، تعویض زبان و صف همزمان جدا ثبت شوند. آزمون متن و صوت را به تفکیک زبان، لهجه، نویز و طول گزارش کن. نرخ امتناع و پوشش را کنار دقت بنویس تا رد همه درخواست‌ها موفقیت محسوب نشود. در exact match، نیت، مبلغ، ارز، نفی، روابط و شرط تأیید باید همگی صحیح باشند. WER با مرجع FP32 روی همان فایل‌ها سنجیده شود.
+Each language pack and capability index depends on the encoder, tokenizer and schema versions. Switch atomically and retain the prior compatible version. Rebuild the relevant index after changing the encoder. Measure cold start, warm execution, language switching and concurrent queuing separately. Break down text and speech results by language, accent, noise and length. Report abstention and coverage with accuracy so that rejecting everything cannot count as success. Exact match requires correct intent, amount, currency, negation, relationships and approval conditions. Compare WER against the FP32 baseline on identical files.

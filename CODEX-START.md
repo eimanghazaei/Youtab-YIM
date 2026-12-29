@@ -1,11 +1,11 @@
-ابتدا AGENTS.md و وضعیت M01 در README.md را بخوان. از کد موجود ادامه بده.
+Read [AGENTS.md](AGENTS.md) and the M01 status in [README](README.md) first. Continue from the existing code.
 
-[English version](CODEX-START.en.md)
+# Codex startup instructions
 
-# دستور شروع برای Codex
+[فارسی](CODEX-START-FA.md) · [English instructions](AGENTS.md)
 
-README.md و تمام اسناد مرتبط را بخوان. هدف ساخت مدل مستقل صوت و متن در Rust است. در پوشه تعیین‌شده کار کن. اگر ریشه مشخص نیست پیش از تغییر فایل مسیر را بپرس. وضعیت Git، دستورهای محلی و ساختار موجود را بخوان. تغییرات کاربر را حفظ کن. پروژه موازی نساز. خروجی ساخت و cache محلی را در همان پروژه نگه دار. روی main ننویس و منتشر یا deploy نکن.
+Read the README and every related document. Build a standalone speech and text model in Rust. Work in the designated directory. Ask for the path before changing files if the root is unclear. Inspect Git state, local instructions and the existing structure. Preserve user changes. Do not start a parallel project. Keep build output and local caches within the same project. Do not write to main, publish or deploy.
 
-از مرحله ۰۱ شروع کن. قراردادهای Rust و مثال‌های مشترک سه زبان را پیاده کن. هم‌زمان پیش‌نیاز وزن مرحله ۰۳ را با بررسی Manifest تعیین کن. اگر وزن در دسترس نبود کار مستقل روی متن، قرارداد و اعتبارسنجی را ادامه بده. شناسه قابلیت را از فهرست نسخه‌دار بخوان. پاسخ نمونه را به عنوان پیش‌بینی مدل hard-code نکن.
+Start at stage 01. Implement Rust contracts and shared examples for all three languages. Check the manifest at the same time to establish the stage 03 weight prerequisite. If weights are unavailable, continue independent work on text, contracts and validation. Read capability IDs from a versioned registry. Never hard-code an example response as a model prediction.
 
-اولین تحویل باید نشان دهد که نمونه‌های برچسب‌خورده به IR معتبر تبدیل شده، نفی حفظ شده و هیچ ابزار واقعی فراخوانی نشده است. خروجی مبتنی بر fixture را به عنوان فهم عصبی گزارش نکن. سپس طبق وابستگی‌ها ادامه بده. برای Rust پس از ایجاد workspace از cargo fmt --check و cargo check و آزمون‌های مرتبط استفاده کن. هر مرحله را با دستور بازتولید، تغییرات، نتیجه واقعی، مانع، نقطه بازگشت و گام بعد ثبت کن. تست تکراری فقط برای رفع یک خطای مشخص. در صورت اتمام معیار مرحله به مرحله بعد برو.
+The first delivery must show that labeled examples convert to valid IR, negation is preserved and no real tool is called. Fixture-based output cannot demonstrate neural understanding. Continue according to the dependencies. After creating the Rust workspace, run `cargo fmt --check`, `cargo check` and relevant tests. For every stage record reproduction commands, changes, actual results, blockers, rollback point and next step. Repeat tests only to resolve a specific failure. Proceed once the stage criteria are met.

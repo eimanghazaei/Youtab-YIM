@@ -1,203 +1,203 @@
-# نقشه راه | ۱۸ محور طراحی
+# Roadmap | 18 design sections
 
-[English version](ROADMAP.en.md)
+[فارسی](ROADMAP-FA.md) · [Project overview](README.md) · [Contributor instructions](AGENTS.md)
 
-شماره عنوان برابر سند طراحی است. کدهای M01 تا M13 ترتیب تحویل در بخش ۱۸ هستند. برای شروع M01 را انجام بده.
+Section numbers match the design. M01 through M13 define the delivery sequence within section 18. Begin with M01.
 
-## ۱. مشخصات پایه معماری
+## 1. Architecture foundations
 
 M01
 
-**معیار تحویل** — ثبت الزامات استقلال، آفلاین و Rust برای هر سه زبان
+**Delivery criterion** — Record independence, offline operation and Rust requirements for all three languages.
 
-## ۲. معماری کلان مدل
+## 2. Overall model architecture
 
 M01 M06 M09
 
-**معیار تحویل** — رهگیری یک درخواست صوتی و متنی تا DSL
+**Delivery criterion** — Trace both a speech request and a text request through to the DSL.
 
-## ۳. معماری شبکه عصبی صوتی
+## 3. Speech network architecture
 
 M03
 
-**معیار تحویل** — سنجش WER زنده و فایل با FP32 اصلی
+**Delivery criterion** — Measure streaming and file WER with original FP32 weights.
 
-## ۴. طراحی مدل عصبی متنی مستقل
+## 4. Independent neural text model
 
 M04
 
-**معیار تحویل** — تطبیق ابعاد ۱۲ لایه و offset توکن‌ها
+**Delivery criterion** — Verify all 12 layer dimensions and token offsets.
 
-## ۵. فضای معنایی مشترک صوت و متن
+## 5. Shared semantic space for speech and text
 
 M06
 
-**معیار تحویل** — سنجش بازیابی متن از صوت و برعکس
+**Delivery criterion** — Measure speech-to-text and text-to-speech retrieval.
 
-## ۶. طراحی بخش فهم نیت
+## 6. Intent understanding
 
 M05 M07
 
-**معیار تحویل** — پوشش ۱۳ خروجی و ۱۰ رابطه بخش ۶
+**Delivery criterion** — Cover the 13 outputs and 10 relations in section 6.
 
-## ۷. معماری تولید DSL معتبر
+## 7. Valid DSL generation
 
 M09
 
-**معیار تحویل** — سنجش هفت سطح اعتبار و حفظ نفی
+**Delivery criterion** — Evaluate all seven validation levels and preservation of negation.
 
-## ۸. موتور جست‌وجو و انتخاب قابلیت‌ها
+## 8. Capability search and selection
 
 M08
 
-**معیار تحویل** — مقایسه رتبه‌بندی ترکیبی با بازیابی دقیق
+**Delivery criterion** — Compare hybrid ranking against exact retrieval.
 
-## ۹. معماری چندزبانه توسعه‌پذیر
+## 9. Extensible multilingual architecture
 
 M11
 
-**معیار تحویل** — سنجش فراموشی و تغییر سرعت پس از افزودن زبان
+**Delivery criterion** — Measure forgetting and speed changes after adding a language.
 
-## ۱۰. سیاست دقت محاسباتی FP16 و FP8
+## 10. FP16 and FP8 precision policy
 
 M02 M03 M12
 
-**معیار تحویل** — حفظ FP32 آموزش و رد dequantized
+**Delivery criterion** — Preserve FP32 training and reject dequantized weights.
 
-## ۱۱. طراحی موتور Rust
+## 11. Rust engine design
 
 M02
 
-**معیار تحویل** — ثبت مرزهای ماژول‌ها و اندازه صف
+**Delivery criterion** — Record module boundaries and queue size.
 
-## ۱۲. محاسبات مالی، کنترل مجوز و اجرای ابزار
+## 12. Financial calculations, authorization and tool execution
 
 M10
 
-**معیار تحویل** — بررسی عدم دسترسی مستقیم به executor
+**Delivery criterion** — Verify that direct executor access is impossible.
 
-## ۱۳. ظرفیت و حجم نهایی مدل
+## 13. Model capacity and final size
 
 M12
 
-**معیار تحویل** — اندازه‌گیری حافظه اوج آموزش و اجرا به تفکیک دستگاه
+**Delivery criterion** — Measure peak training and inference memory separately for each device.
 
-## ۱۴. معماری آموزش مدل
+## 14. Training architecture
 
 M04 M05 M06
 
-**معیار تحویل** — ثبت نتایج هفت مرحله آموزش و سهم هر loss
+**Delivery criterion** — Record all seven training stages and the contribution of each loss.
 
-## ۱۵. دیتاست موردنیاز
+## 15. Required datasets
 
 M04 M11
 
-**معیار تحویل** — ثبت منشأ، مجوز، عدم نشت و پوشش هشت دسته داده
+**Delivery criterion** — Record provenance, licensing, leakage checks and coverage of the eight data categories.
 
-## ۱۶. معیارهای پذیرش مدل
+## 16. Acceptance criteria
 
 M13
 
-**معیار تحویل** — گزارش هر ۱۴ معیار بخش ۱۶ برای هر زبان
+**Delivery criterion** — Report all 14 metrics in section 16 separately for each language.
 
-## ۱۷. اهداف سرعت
+## 17. Speed targets
 
 M12
 
-**معیار تحویل** — گزارش هر ۸ هدف بخش ۱۷ همراه p95 و زمان سرد
+**Delivery criterion** — Report the eight section 17 targets, including p95 and cold-start timing.
 
-## ۱۸. نقشه مهندسی ساخت
+## 18. Engineering roadmap
 
 M13
 
-**معیار تحویل** — ثبت شاهد و بازگشت برای تمام ۱۳ تحویل داخلی
+**Delivery criterion** — Record evidence and a rollback point for all 13 milestones.
 
-### جزئیات ۱۳ تحویل داخلی بخش ۱۸
+### The 13 milestones within section 18
 
-#### نقشه راه ۱۳ مرحله‌ای
+#### Thirteen-stage roadmap
 
-شماره‌ها مطابق بخش ۱۸ هستند. مسیر صوت ۰۳ و متن ۰۴–۰۵ پس از ۰۲ قابل پیشرفت مستقل‌اند. مرحله ۰۶ به هر دو نیاز دارد. ارزیابی سه زبان از اولین نمونه شروع می‌شود.
+The numbering follows section 18. After M02, speech in M03 and text in M04–M05 can advance independently. M06 needs both paths. Evaluate all three languages from the first example.
 
-#### M01 — تعریف Request، SemanticIR و DSL نسخه‌دار با وضعیت‌های بخش ۱۴ و فهرست نیت‌ها
+#### M01 — Versioned Request, SemanticIR and DSL, section 14 statuses and intent registry
 
-[PASS — Windows x64, 10 tests](docs/M01.fa.md)
+[PASS — Windows x64, 10 tests](docs/M01.md)
 
-نمونه‌های هر سه زبان و دو JSON بخش‌های ۷ و ۱۴ را به fixture تبدیل کن.
+Turn examples for all three languages and both JSON documents from sections 7 and 14 into fixtures.
 
-**معیار پایان** — پول، نفی، ابهام و ارجاع گمشده در رفت‌وبرگشت حفظ شوند.
+**Completion criterion** — Preserve money, negation, ambiguity and missing-reference information across round trips.
 
-#### M02 — راه‌اندازی یک workspace در Rust و backend مرجع FP32
+#### M02 — Rust workspace and FP32 reference backend
 
-[PASS — CPU FP32, 14 tests plus local weights](docs/M02.fa.md)
+[PASS — CPU FP32, 14 tests plus local weights](docs/M02.md)
 
-بارگذاری امن tensor، گرادیان و ذخیره و ادامه آموزش را پیاده کن.
+Implement safe tensor loading, gradients, saving and resuming training.
 
-**معیار پایان** — خروجی و گرادیان عملگرهای کوچک با مرجع عددی در تلورانس ثبت‌شده منطبق باشند.
+**Completion criterion** — Match small operator outputs and gradients against a numerical reference within recorded tolerances.
 
-#### M03 — ممیزی وزن‌های اصلی TinyASR برای fa و nl و en
+#### M03 — Original TinyASR weight audit for fa, nl and en
 
-[در حال توسعه — اجزای گفتار](docs/M03.fa.md)
+[In progress — speech components](docs/M03.md)
 
-ویژگی صوت و decoder متناظر را در Rust بازسازی کن و ابتدا FP32 را بسنج.
+Rebuild the matching speech features and decoder in Rust. Measure FP32 first.
 
-**معیار پایان** — برای هر بسته منشأ، تطابق خروجی میانی، متن، WER و زمان حالت زنده و فایل ثبت شود.
+**Completion criterion** — For each pack record provenance, intermediate output parity, transcript, WER and timing for streaming and files.
 
-#### M04 — آماده‌سازی پیکره و آموزش توکنایزر و Encoder متنی بخش ۴
+#### M04 — Corpus preparation, tokenizer and text encoder training from section 4
 
-تقسیم داده و آموزش MLM را با seed و نسخه داده ثبت کن.
+Record the split, MLM training, seed and data version.
 
-**معیار پایان** — offset متن اصلی، نیم‌فاصله، اعداد و واژه‌های ناشناخته بازیابی شوند و loss اعتبارسنجی گزارش شود.
+**Completion criterion** — Recover original text offsets, Persian zero-width non-joiners, numbers and unknown words. Report validation loss.
 
-#### M05 — آموزش نیت و موجودیت و نفی با نمونه‌های نزدیک
+#### M05 — Intent, entity and negation training with near matches
 
-خط پایه متن را با F1 و ماتریس خطا به تفکیک زبان ثبت کن.
+Establish the text baseline with F1 and a confusion matrix per language.
 
-**معیار پایان** — تفاوت پرداخت و بررسی پرداخت و تغییر مبلغ در خروجی دیده شود.
+**Completion criterion** — Demonstrate that the model distinguishes making a payment, checking a payment and changing the amount.
 
-#### M06 — آموزش Adapter صوتی و تطبیق ۵۱۲ بعدی
+#### M06 — Audio adapter and 512-dimensional alignment
 
-سه مسیر متن رونویسی، صوت مستقیم و ترکیب را روی نمونه یکسان مقایسه کن.
+Compare transcript, direct speech and fused paths on identical examples.
 
-**معیار پایان** — سهم هر مسیر در خطای نیت و افت WER اندازه‌گیری شود.
+**Completion criterion** — Measure how each path contributes to intent errors and WER degradation.
 
-#### M07 — ساخت گراف چندعملیاتی
+#### M07 — Multi-operation graph construction
 
-وابستگی، اصلاح، لغو و دامنه شرط را از span استخراج کن.
+Extract dependencies, corrections, cancellations and condition scope from spans.
 
-**معیار پایان** — مثال فاکتور چهار گره داشته باشد و ارسال بدون تأیید متوقف بماند.
+**Completion criterion** — Produce four nodes for the invoice example and block sending until approved.
 
-#### M08 — ثبت پویا و رتبه‌بندی قابلیت‌ها
+#### M08 — Dynamic capability registration and ranking
 
-نمایه دقیق، BM25، ادغام و رتبه‌بندی مجدد را روی قابلیت‌های مشابه بسنج.
+Evaluate exact indexing, BM25, fusion and reranking on similar capabilities.
 
-**معیار پایان** — Top-1 و Recall@5 و رفتار قابلیت ناشناخته با نسخه ثابت فهرست ثبت شوند.
+**Completion criterion** — Record Top-1, Recall@5 and behavior for unknown capabilities against a fixed catalog revision.
 
-#### M09 — تبدیل IR به AST و DSL در Rust
+#### M09 — IR to AST and DSL in Rust
 
-هفت سطح بخش ۷ و تشخیص چرخه را پیاده کن.
+Implement the seven section 7 checks and cycle detection.
 
-**معیار پایان** — خروجی نامعتبر رد شود و ابهام به درخواست توضیح تبدیل شود.
+**Completion criterion** — Reject invalid output and turn ambiguities into clarification requests.
 
-#### M10 — اتصال محاسبه و مجوز و ابزار محلی
+#### M10 — Connect calculations, authorization and local tools
 
-ابزار آزمایشی ثبت رسید را با رد، انقضا، لغو و تکرار اجرا کن.
+Exercise the test receipt tool with denial, expiration, cancellation and repeated execution.
 
-**معیار پایان** — اثر بدون مجوز صفر و اجرای دوباره همان درخواست بدون اثر تکراری باشد.
+**Completion criterion** — Confirm zero unauthorized effects and no duplicate effect when replaying the same request.
 
-#### M11 — تکمیل بسته‌های سه زبان و آزمون افزودن زبان
+#### M11 — Complete the three language packs and test adding a language
 
-سازگاری نسخه‌ها، گفتار ترکیبی و بازگشت به بسته قبلی را بسنج.
+Test version compatibility, code-switching and rollback to the previous pack.
 
-**معیار پایان** — افت هر زبان و تغییر زمان پاسخ پیش و پس از افزودن بسته ثبت شود.
+**Completion criterion** — Record quality regressions for each language and response times before and after the addition.
 
-#### M12 — پروفایل CPU و CUDA و Metal روی سخت‌افزار موجود
+#### M12 — Profile CPU, CUDA and Metal on available hardware
 
-FP16 را پس از مبنای FP32 ارزیابی و هزینه بارگذاری و صف را جدا کن.
+Evaluate FP16 after the FP32 baseline. Separate load and queue costs.
 
-**معیار پایان** — جدول بخش ۱۷ همراه کیفیت، RAM و VRAM تهیه شود و سخت‌افزار آزمایش‌نشده مشخص بماند.
+**Completion criterion** — Produce the section 17 table with quality, RAM and VRAM. Identify untested hardware explicitly.
 
-#### M13 — ارزیابی مستقل و انتشار بسته محلی آفلاین
+#### M13 — Independent evaluation and local offline release package
 
-روی آزمون دست‌نخورده، نصب پاک و بازگردانی نسخه را بررسی کن.
+Test on untouched data and verify clean installation and version rollback.
 
-**معیار پایان** — برای همه معیارهای بخش‌های ۱۶ و ۱۷ شواهد، نتیجه و وضعیت هر زبان ثبت شود.
+**Completion criterion** — Record evidence, results and status per language for every metric in sections 16 and 17.
