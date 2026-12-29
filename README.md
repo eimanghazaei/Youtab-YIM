@@ -1,5 +1,7 @@
 # Youtab Intent Model | شروع از اینجا
 
+[English README](README.en.md) · [English instructions](AGENTS.en.md) · [English task list](TODO.en.md)
+
 **Copyright © 2026 Youtab B.V. All rights reserved.** [Proprietary license](LICENSE).
 
 YIM is an offline Rust research project for Persian, Dutch and English speech and text. This repository contains source code, specifications and synthetic examples. Local model files, corpora and training outputs are excluded. [Security policy](.github/SECURITY.md).
