@@ -1,6 +1,8 @@
 //! Offline FP32 TinyASR inference on verified training-layout tensors.
 //! The bilingual pack supports both language rows.
 mod attention;
+mod beam;
+pub use beam::decode_persian_beam;
 mod embed;
 mod stream;
 pub use stream::{Recognizer, Stream};
@@ -165,7 +167,7 @@ fn argmax(x: &[f32], start: usize) -> usize {
     (start..x.len()).fold(start, |a, b| if x[b] > x[a] { b } else { a })
 }
 
-/// A greedy transducer result with the emitting frame for each token.
+/// A transducer result with the emitting frame for each token.
 #[derive(Debug, PartialEq)]
 pub struct Transcript {
     pub text: String,
@@ -191,7 +193,6 @@ pub fn decode(master: &Master, states: &[[f32; 512]], language: Language) -> Res
         Ok(y)
     };
     let mut decoder = prediction(&history)?;
-    let mut text = String::new();
     let mut alignment = Vec::new();
     let mut t = 0;
     let mut run = 0;
@@ -207,10 +208,6 @@ pub fn decode(master: &Master, states: &[[f32; 512]], language: Language) -> Res
             *history.last_mut().ok_or("empty history")? = Some(id);
             decoder = prediction(&history)?;
             alignment.push((t, id));
-            let piece = &master.pieces[id];
-            if !piece.starts_with('<') {
-                text.push_str(piece)
-            }
         }
         run += 1;
         if jump > 0 || run >= limit {
@@ -218,10 +215,21 @@ pub fn decode(master: &Master, states: &[[f32; 512]], language: Language) -> Res
             run = 0;
         }
     }
-    Ok(Transcript {
+    Ok(render(master, alignment))
+}
+
+fn render(master: &Master, alignment: Vec<(usize, usize)>) -> Transcript {
+    let mut text = String::new();
+    for &(_, id) in &alignment {
+        let piece = &master.pieces[id];
+        if !piece.starts_with('<') {
+            text.push_str(piece)
+        }
+    }
+    Transcript {
         text: text.replace('▁', " ").trim().to_owned(),
         alignment,
-    })
+    }
 }
 
 #[cfg(test)]

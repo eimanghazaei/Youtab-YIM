@@ -93,13 +93,20 @@ fn silu(x: f32) -> f32 {
     x * sigmoid(x)
 }
 
+fn projection_scale(width: usize) -> f32 {
+    (1.0 / (0.3 * (width as f64).sqrt())) as f32
+}
+
 pub(super) fn forward(w: Weights, mut x: Mat, context: Context) -> Result<Mat> {
     let t = x.nrows();
     let padded = t.next_multiple_of(4);
     x = Mat::from_shape_fn((padded, 256), |(i, j)| x[[i.min(t - 1), j]]);
     for (index, (rate, layers)) in [(1, 3), (2, 4), (4, 12), (2, 4)].into_iter().enumerate() {
         let stack = format!("encoder.encoders.{index}");
-        let projection = w.matrix(&format!("{stack}.proj.weight"), 256 * rate)?;
+        // Training-layout OrthogonalLinear stores physical weights. The
+        // runtime uses W / (0.3 * sqrt(fan_in)) in both directions.
+        let physical = w.matrix(&format!("{stack}.proj.weight"), 256 * rate)?;
+        let projection = &physical * projection_scale(physical.ncols());
         let grouped = x
             .view()
             .into_shape_with_order((padded / rate, 256 * rate))
@@ -131,7 +138,7 @@ pub(super) fn forward(w: Weights, mut x: Mat, context: Context) -> Result<Mat> {
             causal_norm(w, &key, &mut h)?;
             skip.scaled_add(scales[l + 1], &h);
         }
-        let delta = skip.dot(&projection);
+        let delta = skip.dot(&projection.view());
         x += &delta
             .into_shape_with_order((padded, 256))
             .map_err(|_| "residual layout")?;

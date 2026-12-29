@@ -111,12 +111,13 @@ impl Encoder {
         ids: &[usize],
         random: &mut Random,
         training: bool,
+        ends: &[usize],
     ) -> (Mat, Vec<block::Cache>) {
         let (d, heads, ..) = self.shape.dimensions();
         let mut x = Mat::from_shape_fn((ids.len(), d), |(i, j)| self.weights[0][[ids[i], j]]);
         let mut cache = Vec::new();
         for p in self.weights[1..].as_chunks::<9>().0 {
-            let (y, c) = block::forward(x, p, heads, random, training);
+            let (y, c) = block::forward(x, p, heads, random, training, ends);
             x = y;
             if training {
                 cache.push(c);
@@ -128,7 +129,7 @@ impl Encoder {
     /// Contextual features without masking or dropout.
     pub fn encode(&self, ids: &[usize]) -> Checked<Array2<f32>> {
         self.validate(ids)?;
-        let x = self.forward(ids, &mut Random(0), false).0;
+        let x = self.forward(ids, &mut Random(0), false, &[ids.len()]).0;
         if x.iter().any(|v| !v.is_finite()) {
             return Err("nonfinite text states");
         }
@@ -160,19 +161,35 @@ impl Encoder {
         let mut rng = Random(self.random.0);
         let mut hidden = Mat::zeros((count, d));
         let mut targets = Vec::new();
+        // Pack only the full model. Preserve the pilot RNG sequence.
         let mut tape = Vec::new();
-        for s in samples {
-            let mut ids = s.ids.clone();
-            for &i in &s.positions {
-                ids[i] = MASK;
+        let stride = if self.shape == Shape::Pilot {
+            1
+        } else {
+            samples.len()
+        };
+        for group in samples.chunks(stride) {
+            let mut ids = Vec::new();
+            let mut ends = Vec::new();
+            let mut positions = Vec::new();
+            for s in group {
+                let base = ids.len();
+                ids.extend_from_slice(&s.ids);
+                ends.push(ids.len());
+                for &i in &s.positions {
+                    targets.push(s.ids[i]);
+                    ids[base + i] = MASK;
+                    positions.push(base + i);
+                }
             }
-            let (x, c) = self.forward(&ids, &mut rng, train);
-            for &i in &s.positions {
-                hidden.row_mut(targets.len()).assign(&x.row(i));
-                targets.push(s.ids[i]);
+            let (x, c) = self.forward(&ids, &mut rng, train, &ends);
+            for (j, &i) in positions.iter().enumerate() {
+                hidden
+                    .row_mut(targets.len() - positions.len() + j)
+                    .assign(&x.row(i));
             }
             if train {
-                tape.push((ids, c));
+                tape.push((ids, c, positions));
             }
         }
         let mut delta = hidden.dot(&self.weights[0].t());
@@ -213,9 +230,9 @@ impl Encoder {
         g[0] = delta.t().dot(&hidden).as_standard_layout().to_owned();
         let upstream = delta.dot(&self.weights[0]);
         let mut index = 0;
-        for ((ids, cache), s) in tape.into_iter().zip(samples) {
+        for (ids, cache, positions) in tape {
             let mut dx = Mat::zeros((ids.len(), d));
-            for &i in &s.positions {
+            for i in positions {
                 dx.row_mut(i).assign(&upstream.row(index));
                 index += 1;
             }
@@ -239,7 +256,15 @@ impl Encoder {
         }
         self.step += 1;
         self.random = rng;
-        let clip = 1. / norm.max(1.) as f32;
+        let clip = (1. / norm.max(1.)) as f32;
+        // The larger residual stack uses a gradual warmup and inverse square root decay.
+        let lr = match self.shape {
+            Shape::Pilot => 0.001,
+            Shape::Section4 => {
+                let t = self.step as f32 / 200.;
+                0.00015 * t.min(1. / t.sqrt())
+            }
+        };
         let a = 1. - 0.9f32.powi(self.step as i32);
         let b = 1. - 0.999f32.powi(self.step as i32);
         for (((p, m), v), grad) in self
@@ -257,7 +282,7 @@ impl Encoder {
                     let z = grad * clip;
                     *m = 0.9 * *m + 0.1 * z;
                     *v = 0.999 * *v + 0.001 * z * z;
-                    *p -= 0.001 * (*m / a) / ((*v / b).sqrt() + 1e-8);
+                    *p -= lr * (*m / a) / ((*v / b).sqrt() + 1e-8);
                 });
         }
         stats.gradient = Some(norm);

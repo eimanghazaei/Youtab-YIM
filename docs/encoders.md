@@ -2,6 +2,8 @@
 
 [فارسی](encoders-FA.md)
 
+> Correction. Both implementations below omitted the projection scaling required by the exporter. This invalidated the original conclusion about standalone fa. See [corrected results and full training](fa-full.md).
+
 Rollback point `3fb3177`. Windows x64, AMD64 family 25 model 80, Rust 1.99.0, CPU only. See [setup](M01.md) and [original weight provenance](M02.md). This updates the earlier [speech component report](M03.md) and [text baseline](text-baseline.md).
 
 ## M03 results

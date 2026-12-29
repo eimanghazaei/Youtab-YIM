@@ -42,7 +42,7 @@ fn rotate(x: &mut Mat, width: usize, sign: f32) {
     }
 }
 
-fn attention(q: &Mat, k: &Mat, v: &Mat, heads: usize) -> (Mat, Vec<Mat>) {
+fn attention(q: &Mat, k: &Mat, v: &Mat, heads: usize, ends: &[usize]) -> (Mat, Vec<Mat>) {
     let width = q.ncols() / heads;
     let mut y = Mat::zeros(q.dim());
     let mut maps = Vec::new();
@@ -52,6 +52,18 @@ fn attention(q: &Mat, k: &Mat, v: &Mat, heads: usize) -> (Mat, Vec<Mat>) {
             .slice_axis(Axis(1), col)
             .dot(&k.slice_axis(Axis(1), col).t());
         a /= (width as f32).sqrt();
+        // RoPE is relative, so shifting both endpoints by the same
+        // packed offset preserves angles. Keep each softmax inside one row group.
+        let mut start = 0;
+        for &end in ends {
+            for mut row in a.slice_axis_mut(Axis(0), (start..end).into()).rows_mut() {
+                row.slice_axis_mut(Axis(0), (..start).into())
+                    .fill(f32::NEG_INFINITY);
+                row.slice_axis_mut(Axis(0), (end..).into())
+                    .fill(f32::NEG_INFINITY);
+            }
+            start = end;
+        }
         for mut row in a.rows_mut() {
             let max = row.iter().copied().fold(f32::NEG_INFINITY, f32::max);
             row.mapv_inplace(|n| (n - max).exp());
@@ -119,6 +131,7 @@ pub(super) fn forward(
     heads: usize,
     rng: &mut Random,
     training: bool,
+    ends: &[usize],
 ) -> (Mat, Cache) {
     let mut mask = || {
         Mat::from_shape_fn(input.dim(), |_| {
@@ -140,7 +153,7 @@ pub(super) fn forward(
     let width = input.ncols() / heads;
     rotate(&mut q, width, 1.);
     rotate(&mut k, width, 1.);
-    let (mixed, maps) = attention(&q, &k, &v, heads);
+    let (mixed, maps) = attention(&q, &k, &v, heads, ends);
     let residual = &input + mixed.dot(&p[4]) * &drop1;
     let n2 = normalize(&residual, &p[5]);
     let gate = n2.dot(&p[6]);
@@ -200,6 +213,36 @@ pub(super) fn backward(c: Cache, p: &[Mat], g: &mut [Mat], dy: Mat) -> Mat {
 mod tests {
     use super::*;
     #[test]
+    fn packed_sequences_are_isolated_in_both_directions() {
+        let mut rng = Random(72);
+        let p: Vec<_> = (0..9)
+            .map(|i| {
+                if i == 0 || i == 5 {
+                    Mat::ones((1, 4))
+                } else {
+                    Mat::from_shape_fn((4, 4), |_| rng.uniform() - 0.5)
+                }
+            })
+            .collect();
+        let input = Mat::from_shape_fn((5, 4), |_| rng.uniform() - 0.5);
+        let (y, c) = forward(input.clone(), &p, 2, &mut rng, false, &[2, 5]);
+        let single = input.slice_axis(Axis(0), (2..).into()).to_owned();
+        let (expected, _) = forward(single, &p, 2, &mut rng, false, &[3]);
+        for (i, row) in expected.outer_iter().enumerate() {
+            for j in 0..4 {
+                assert!((y[[i + 2, j]] - row[j]).abs() < 1e-5);
+            }
+        }
+        let mut g: Vec<_> = p.iter().map(|m| Mat::zeros(m.dim())).collect();
+        let mut dy = Mat::zeros((5, 4));
+        dy[[0, 0]] = 1.;
+        let dx = backward(c, &p, &mut g, dy);
+        assert!(dx
+            .slice_axis(Axis(0), (2..).into())
+            .iter()
+            .all(|&x| x == 0.));
+    }
+    #[test]
     fn numerical_gradients_include_both_attention_directions() {
         let mut rng = Random(72);
         let mut p: Vec<_> = (0..9)
@@ -214,9 +257,10 @@ mod tests {
         let mut g: Vec<_> = p.iter().map(|m| Mat::zeros(m.dim())).collect();
         let input = Mat::from_shape_fn((3, 4), |_| rng.uniform() - 0.5);
         let dy = Mat::from_shape_fn((3, 4), |_| rng.uniform());
-        let (_, cache) = forward(input.clone(), &p, 2, &mut rng, false);
+        let (_, cache) = forward(input.clone(), &p, 2, &mut rng, false, &[3]);
         let dx = backward(cache, &p, &mut g, dy.clone());
-        let loss = |x: Mat, p: &[Mat]| (forward(x, p, 2, &mut Random(42), false).0 * &dy).sum();
+        let loss =
+            |x: Mat, p: &[Mat]| (forward(x, p, 2, &mut Random(42), false, &[3]).0 * &dy).sum();
         for i in 0..9 {
             let mut plus = p[i][[0, 1]];
             plus += 0.001;

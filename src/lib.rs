@@ -15,6 +15,7 @@ pub mod registry;
 mod resources;
 pub mod retrieval;
 pub mod speech;
+pub mod supplement;
 pub mod tensor;
 pub mod text;
 pub mod training;

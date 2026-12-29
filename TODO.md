@@ -134,6 +134,8 @@ Mark each task complete only after recording evidence in its milestone report. E
 
 #### M03 — Original TinyASR weight audit for fa, nl and en
 
+[Persian ASR correction and full text training](docs/fa-full.md)
+
 [FP32 speech results and trilingual MLM pilot](docs/encoders.md)
 
 [In progress — speech components](docs/M03.md)
@@ -141,9 +143,12 @@ Mark each task complete only after recording evidence in its milestone report. E
 - [x] Rebuild the matching speech features and decoder in Rust. Measure FP32 first.
 - [ ] For each pack record provenance, intermediate output parity, transcript, WER and timing for streaming and files.
 
-- [ ] Diagnose standalone fa accuracy and complete speaker-separated evaluation. Keep Dutch audio blocked pending an original master.
+- [x] Correct standalone fa projection scaling and compare greedy and beam decoding on development audio.
+- [ ] Complete speaker-separated evaluation. Keep Dutch audio blocked pending an original master.
 
 #### M04 — Corpus preparation, tokenizer and text encoder training from section 4
+
+[Persian ASR correction and full text training](docs/fa-full.md)
 
 [FP32 speech results and trilingual MLM pilot](docs/encoders.md)
 
@@ -152,7 +157,10 @@ Mark each task complete only after recording evidence in its milestone report. E
 - [x] Record the split, MLM training, seed and data version.
 - [x] Recover original text offsets, Persian zero-width non-joiners, numbers and unknown words. Report validation loss.
 
-- [ ] Review cross-scenario paraphrases, verify SentencePiece interoperability and train the full 12-layer target.
+- [x] Start the full 12-layer FP32 run for fa, nl and en and verify checkpoint recovery.
+- [x] Launch the educational and conversational FP32 runs and restore each first checkpoint.
+- [ ] Compare the three runs on common held-out data and review conversational register and privacy.
+- [ ] Review cross-scenario paraphrases, verify SentencePiece interoperability and complete and evaluate all six epochs.
 
 #### M05 — Intent, entity and negation training with near matches
 

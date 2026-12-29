@@ -1,4 +1,6 @@
 //! CPU pilot on parallel MASSIVE 1.1. No test partition, audio or network.
+#[path = "support/full.rs"]
+mod full;
 mod support;
 use sha2::{Digest, Sha256};
 use std::collections::HashSet;
@@ -171,6 +173,10 @@ fn evaluate(
 fn main() -> Run<()> {
     let mut all = massive()?;
     prepare(&mut all)?;
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    if args.first().is_some_and(|s| s == "--full") {
+        return full::train(all, &args[1..]);
+    }
     let vocab = Unigram::fit(
         all.iter()
             .flat_map(|c| c.train.iter().map(|r| r.text.as_str())),
@@ -199,7 +205,6 @@ fn main() -> Run<()> {
         all[0].dev.len()
     );
     let dev = samples(&all, &vocab, true, 9001)?;
-    let args: Vec<_> = std::env::args().skip(1).collect();
     let (mut model, completed) = match args.as_slice() {
         [] => (Encoder::new(Shape::Pilot, 42), 0),
         [epoch, sha] if sha.len() == 64 && sha.bytes().all(|b| b.is_ascii_hexdigit()) => {

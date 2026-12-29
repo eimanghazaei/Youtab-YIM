@@ -2,13 +2,16 @@
 use super::*;
 use crate::{audio::Frontend, checkpoint::load};
 
-/// The validated development path uses the bilingual FP32 pack for both languages.
-/// The standalone Persian pack is available only through the lower-level API.
+/// Load the bilingual default or select the standalone Persian model explicitly.
 pub struct Recognizer(Master);
 impl Recognizer {
     /// Load and verify the original en-fa tensors once.
     pub fn load() -> Result<Self> {
         Ok(Self(load("en-fa")?))
+    }
+    /// Use the original Persian Zapformer with greedy streaming and beam file search.
+    pub fn persian() -> Result<Self> {
+        Ok(Self(load("fa")?))
     }
     /// Transcribe a complete mono PCM utterance with bidirectional attention.
     pub fn file(&self, language: Language, rate: u32, pcm: &[i16]) -> Result<Transcript> {
@@ -16,7 +19,11 @@ impl Recognizer {
         let mut frames = f.push(rate, pcm)?;
         frames.extend(f.finish()?);
         let states = encode(&self.0, &frames, language, Context::File)?;
-        decode(&self.0, &states, language)
+        if self.0.pieces.len() == 1056 {
+            decode_persian_beam(&self.0, &states)
+        } else {
+            decode(&self.0, &states, language)
+        }
     }
     /// Begin a single utterance of at most 30 seconds.
     pub fn stream(&self, language: Language) -> Stream<'_> {
