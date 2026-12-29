@@ -2,7 +2,7 @@
 
 [English](M03.md)
 
-مبنا و بازگشت 43c124c. تغییرات در src/audio.rs، src/speech.rs، src/lib.rs و tests/audio.rs. اجرا روی CPU ویندوز x64 با Rust 1.99.0. پس از [تنظیمات و بررسی‌های M01](M01.fa.md)، با [وزن‌های محلی M02](M02.fa.md) فرمان `cargo test --locked --release --test audio -- --ignored --nocapture` را اجرا کنید.
+مبنا و بازگشت 43c124c. تغییرات در src/audio.rs، src/speech.rs، src/lib.rs و tests/audio.rs. اجرا روی CPU ویندوز x64 با Rust 1.99.0. پس از [تنظیمات و بررسی‌های M01](M01-FA.md)، با [وزن‌های محلی M02](M02-FA.md) فرمان `cargo test --locked --release --test audio -- --ignored --nocapture` را اجرا کنید.
 
 ورودی PCM تک‌کاناله ۱۶ کیلوهرتز با پنجرهٔ Povey به طول ۴۰۰ و گام ۱۶۰ نمونه، حذف DC، پیش‌تأکید ۰٫۹۷، انعکاس لبه‌ها، FFT با ۵۱۲ نقطه و ۸۰ باند log-mel بین ۲۰ و ۷۶۰۰ هرتز پردازش می‌شود. [مرجع صوت](https://github.com/dkaraush/tinyasr/blob/main/src/fbank.rs) و [معماری آموزش](https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/train) مبنای مقایسهٔ ویژگی‌ها، کانولوشن گروهی و مسیر باقیماندهٔ گیت‌دار فارسی‌اند.
 

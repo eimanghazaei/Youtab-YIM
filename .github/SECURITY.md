@@ -1,6 +1,6 @@
 # Security policy
 
-[فارسی](SECURITY.fa.md)
+[فارسی](SECURITY-FA.md)
 
 This project is in research and development. No version is supported for production or real transactions.
 Report suspected security problems privately using [GitHub vulnerability reporting](https://github.com/eimanghazaei/Youtab-YIM/security/advisories/new).

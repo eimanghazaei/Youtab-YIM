@@ -24,7 +24,8 @@ jobs:
       - run: cargo fmt --check
       - run: cargo check --locked
       - run: cargo clippy --locked --all-targets -- -D warnings
-      - run: cargo test --locked
+      - run: cargo test --locked --all-targets
+      - run: cargo run --locked --example docs_sync -- check
       - run: cargo build --locked --release
   dependencies:
     name: Dependency review

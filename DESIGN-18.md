@@ -1,8 +1,8 @@
 # Architecture for a specialized speech and text intent model
 
-[فارسی](DESIGN-18-FA.md) · [Implementation decisions](ARCHITECTURE.en.md) · [Milestones](ROADMAP.en.md)
+[فارسی](DESIGN-18-FA.md) · [Implementation decisions](ARCHITECTURE.md) · [Milestones](ROADMAP.md)
 
-> **Reading this design today.** The original proposal below preserves its historical FP16 recommendations and estimates. The [owner's final decision](README.en.md) requires original FP32 masters for training and baseline evaluation. Only a derived inference experiment may use FP16. The corrected execution path in [the architecture supplement](ARCHITECTURE.en.md) governs section 12. Performance figures are engineering targets.
+> **Reading this design today.** The original proposal below preserves its historical FP16 recommendations and estimates. The [owner's final decision](README.md) requires original FP32 masters for training and baseline evaluation. Only a derived inference experiment may use FP16. The corrected execution path in [the architecture supplement](ARCHITECTURE.md) governs section 12. Performance figures are engineering targets.
 
 I propose a **specialized multilingual, multimodal neural model that understands instructions, extracts meaning and converts requests into structured operations**.
 
@@ -618,7 +618,7 @@ The Rust requirement covers control flow, memory management, training and infere
 
 Connect the neural model to three deterministic Rust modules within the standalone product. They are independent of Simorgh.
 
-The diagram preserves the original design. The [corrected authorization flow](ARCHITECTURE.en.md) is mandatory.
+The diagram preserves the original design. The [corrected authorization flow](ARCHITECTURE.md) is mandatory.
 
 ```mermaid
 flowchart TD

@@ -1,0 +1,26 @@
+name: Owner approval
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+  pull_request_review:
+    types: [submitted, dismissed, edited]
+permissions:
+  pull-requests: read
+jobs:
+  owner:
+    name: Owner sign-off
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Require owner approval on the current revision for other contributors
+        if: github.event.pull_request.user.id != 84671076
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api --paginate --slurp "repos/eimanghazaei/Youtab-YIM/pulls/$PR/reviews?per_page=100" |
+            jq -e --arg sha "$HEAD_SHA" '[.[][] | select(.user.id == 84671076 and .state != "COMMENTED" and .state != "PENDING")] | last | .state == "APPROVED" and .commit_id == $sha'
+      - name: Allow the repository owner to submit their own changes
+        if: github.event.pull_request.user.id == 84671076
+        run: echo "Owner-authored pull request"

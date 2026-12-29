@@ -1,6 +1,6 @@
 ## Scope and milestone
 
-[فارسی](https://github.com/eimanghazaei/Youtab-YIM/blob/main/.github/pull_request_template.fa.md)
+[فارسی](https://github.com/eimanghazaei/Youtab-YIM/blob/main/.github/pull_request_template-FA.md)
 
 ## Evidence and rollback
 
