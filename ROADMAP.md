@@ -1,5 +1,7 @@
 # نقشه راه | ۱۸ محور طراحی
 
+[English version](ROADMAP.en.md)
+
 شماره عنوان برابر سند طراحی است. کدهای M01 تا M13 ترتیب تحویل در بخش ۱۸ هستند. برای شروع M01 را انجام بده.
 
 ## ۱. مشخصات پایه معماری
@@ -118,7 +120,7 @@ M13
 
 #### M01 — تعریف Request، SemanticIR و DSL نسخه‌دار با وضعیت‌های بخش ۱۴ و فهرست نیت‌ها
 
-[PASS — Windows x64, 10 tests](docs/M01.md)
+[PASS — Windows x64, 10 tests](docs/M01.fa.md)
 
 نمونه‌های هر سه زبان و دو JSON بخش‌های ۷ و ۱۴ را به fixture تبدیل کن.
 
@@ -126,7 +128,7 @@ M13
 
 #### M02 — راه‌اندازی یک workspace در Rust و backend مرجع FP32
 
-[PASS — CPU FP32, 14 tests plus local weights](docs/M02.md)
+[PASS — CPU FP32, 14 tests plus local weights](docs/M02.fa.md)
 
 بارگذاری امن tensor، گرادیان و ذخیره و ادامه آموزش را پیاده کن.
 

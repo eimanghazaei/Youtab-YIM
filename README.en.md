@@ -26,10 +26,10 @@ Start speech training from Telegram's original FP32 checkpoint. Use FP32 for ref
 
 ## Reading order
 
-1. Read the [complete design, examples, goals and references](DESIGN-18-FA.md), covering 18 sections and a summary. Chat references were converted to links and equations to Markdown.
-2. Follow the [implementation architecture and corrections](ARCHITECTURE.md) for the latest decisions. These take precedence when interpreting the design.
-3. Track work in the [roadmap](ROADMAP.md) and [task list](TODO.en.md).
-4. Give Codex the [startup instructions](CODEX-START.md) in this project.
+1. Read the [complete design, examples, goals and references](DESIGN-18-EN.md), covering 18 sections and a summary. Chat references were converted to links and equations to Markdown.
+2. Follow the [implementation architecture and corrections](ARCHITECTURE.en.md) for the latest decisions. These take precedence when interpreting the design.
+3. Track work in the [roadmap](ROADMAP.en.md) and [task list](TODO.en.md).
+4. Give Codex the [startup instructions](CODEX-START.en.md) in this project.
 
 Work only in the designated root. YIM is a working name. Keep the system independent of Simorgh and general-purpose LLMs. Persian, Dutch and English have equal priority. Reasoning about novel problems is deliberately limited. Returning an unknown result is acceptable. Report scores only after measurement.
 

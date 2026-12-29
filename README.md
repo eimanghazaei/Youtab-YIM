@@ -1,5 +1,7 @@
 # Youtab Intent Model | شروع از اینجا
 
+[English design](DESIGN-18-EN.md) · [Architecture](ARCHITECTURE.en.md) · [Roadmap](ROADMAP.en.md) · [Codex](CODEX-START.en.md) · [مجوز فارسی](LICENSE.fa.md) · [امنیت](.github/SECURITY.fa.md)
+
 [English README](README.en.md) · [English instructions](AGENTS.en.md) · [English task list](TODO.en.md)
 
 **Copyright © 2026 Youtab B.V. All rights reserved.** [Proprietary license](LICENSE).
@@ -29,7 +31,7 @@ YIM is an offline Rust research project for Persian, Dutch and English speech an
 
 ## وضعیت فعلی
 
-قراردادهای سه‌زبانه و اعتبارسنجی محلی تکمیل شده‌اند. [شواهد M01](docs/M01.md)، [مرجع عددی M02 و بررسی وزن‌ها](docs/M02.md) و [تطبیق نسخه‌ها](docs/import.md) را ببینید. متن بعدی سابقهٔ شروع پروژه است.
+قراردادهای سه‌زبانه و اعتبارسنجی محلی تکمیل شده‌اند. [شواهد M01](docs/M01.fa.md)، [مرجع عددی M02 و بررسی وزن‌ها](docs/M02.fa.md) و [تطبیق نسخه‌ها](docs/import.fa.md) را ببینید. متن بعدی سابقهٔ شروع پروژه است.
 
 ### سابقهٔ نسخهٔ ZIP
 

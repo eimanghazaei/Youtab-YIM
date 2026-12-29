@@ -120,14 +120,14 @@ M13
 
 #### M01 — تعریف Request، SemanticIR و DSL نسخه‌دار با وضعیت‌های بخش ۱۴ و فهرست نیت‌ها
 
-[PASS — Windows x64, 10 tests](docs/M01.md)
+[PASS — Windows x64, 10 tests](docs/M01.fa.md)
 
 - [x] نمونه‌های هر سه زبان و دو JSON بخش‌های ۷ و ۱۴ را به fixture تبدیل کن.
 - [x] پول، نفی، ابهام و ارجاع گمشده در رفت‌وبرگشت حفظ شوند.
 
 #### M02 — راه‌اندازی یک workspace در Rust و backend مرجع FP32
 
-[PASS — CPU FP32, 14 tests plus local weights](docs/M02.md)
+[PASS — CPU FP32, 14 tests plus local weights](docs/M02.fa.md)
 
 - [x] بارگذاری امن tensor، گرادیان و ذخیره و ادامه آموزش را پیاده کن.
 - [x] خروجی و گرادیان عملگرهای کوچک با مرجع عددی در تلورانس ثبت‌شده منطبق باشند.
