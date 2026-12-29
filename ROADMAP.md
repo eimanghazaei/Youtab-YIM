@@ -136,6 +136,8 @@ Implement safe tensor loading, gradients, saving and resuming training.
 
 #### M03 — Original TinyASR weight audit for fa, nl and en
 
+[FP32 speech results and trilingual MLM pilot](docs/encoders.md)
+
 [In progress — speech components](docs/M03.md)
 
 Rebuild the matching speech features and decoder in Rust. Measure FP32 first.
@@ -143,6 +145,8 @@ Rebuild the matching speech features and decoder in Rust. Measure FP32 first.
 **Completion criterion** — For each pack record provenance, intermediate output parity, transcript, WER and timing for streaming and files.
 
 #### M04 — Corpus preparation, tokenizer and text encoder training from section 4
+
+[FP32 speech results and trilingual MLM pilot](docs/encoders.md)
 
 [M04–M05 multilingual text baseline and limits](docs/text-baseline.md)
 

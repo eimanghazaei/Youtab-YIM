@@ -1,10 +1,7 @@
 //! CPU development baseline. No test-set evaluation or runtime model dependency.
-use std::{
-    collections::BTreeSet,
-    fs::{self, OpenOptions},
-    io::Write,
-    path::Path,
-};
+mod support;
+use std::collections::BTreeSet;
+use support::{create_local, Run};
 use yim::{
     corpus::{massive, Example},
     metrics::score,
@@ -12,7 +9,6 @@ use yim::{
     text::features,
     training::Head,
 };
-type Run<T> = Result<T, Box<dyn std::error::Error>>;
 
 fn batch(rows: &[Example], labels: &[&str], trigrams: bool) -> Run<(Matrix, Vec<usize>)> {
     let mut data = Vec::new();
@@ -26,28 +22,6 @@ fn batch(rows: &[Example], labels: &[&str], trigrams: bool) -> Run<(Matrix, Vec<
         );
     }
     Ok((Matrix::new(rows.len(), 512, data)?, targets))
-}
-
-fn create_local(name: &str, bytes: &[u8]) -> Run<()> {
-    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join(".local");
-    let info = fs::symlink_metadata(&dir)?;
-    if !info.is_dir() || info.is_symlink() {
-        return Err("invalid output root".into());
-    }
-    #[cfg(windows)]
-    {
-        use std::os::windows::fs::MetadataExt;
-        if info.file_attributes() & 0x400 != 0 {
-            return Err("output reparse point".into());
-        }
-    }
-    let mut f = OpenOptions::new()
-        .create_new(true)
-        .write(true)
-        .open(dir.join(name))?;
-    f.write_all(bytes)?;
-    f.sync_all()?;
-    Ok(())
 }
 
 fn main() -> Run<()> {

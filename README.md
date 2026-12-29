@@ -1,5 +1,7 @@
 # Youtab Intent Model | Start here
 
+[FP32 speech results and trilingual MLM pilot](docs/encoders.md)
+
 [فارسی](README-FA.md) · [Contributor instructions](AGENTS.md) · [Task list](TODO.md) · [Security policy](.github/SECURITY.md)
 
 **Copyright © 2026 Youtab B.V. All rights reserved.** [Proprietary license](LICENSE).
@@ -12,7 +14,7 @@ YIM is an offline Rust research project for Persian, Dutch and English speech an
 
 English documents use the base name. Each Persian edition ends in `-FA.md`. See [bilingual updates](docs/translation.md) and [speech component results](docs/M03.md).
 
-The trilingual data contracts and local validation are complete. The FP32 reference backend passes small numerical tests. The original Persian and bilingual English–Persian speech checkpoints loaded successfully on the development machine. Dutch ASR is blocked because the available checkpoint was recovered from quantized weights. The CLI works with annotated input. Neural understanding and production performance have yet to be demonstrated.
+The trilingual data contracts and local validation are complete. The FP32 reference backend passes small numerical tests. Both original speech checkpoints run in Rust. Persian and English recognition use en-fa after the standalone Persian checkpoint failed the speech quality check. Dutch ASR is blocked because the available checkpoint was recovered from quantized weights. The CLI works with annotated input. Neural understanding and production performance have yet to be demonstrated.
 
 See the [M01 evidence and setup](docs/M01.md), [M02 numerical reference and weight audit](docs/M02.md) and [import comparison](docs/import.md).
 
@@ -22,7 +24,7 @@ The first package contained specifications and startup instructions for the stan
 
 ## Integrated package
 
-The updated package includes the original Rust starter code and examples. Weights remain separate. Full YIM training has yet to begin. Performance figures remain targets.
+The updated package includes the original Rust starter code and examples. Weights remain separate. A smaller shared text model completed six FP32 epochs. Full-scale training and release qualification are pending.
 
 ## Owner's final precision decision
 

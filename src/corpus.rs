@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, HashSet};
 
 /// One labeled utterance with its parallel family identifier.
 pub struct Example {
+    pub scenario: String,
     pub id: String,
     pub text: String,
     pub label: String,
@@ -24,6 +25,7 @@ struct Identity {
 }
 #[derive(Deserialize)]
 struct Record {
+    scenario: String,
     utt: String,
     intent: String,
 }
@@ -50,10 +52,11 @@ fn parse(locale: &'static str, data: &[u8]) -> Result<Corpus, &'static str> {
             _ => return Err("unknown partition"),
         };
         let values: Record = serde_json::from_slice(line).map_err(|_| "invalid record")?;
-        if values.intent.trim().is_empty() {
+        if values.intent.trim().is_empty() || values.scenario.trim().is_empty() {
             return Err("missing label");
         }
         split.push(Example {
+            scenario: values.scenario,
             id: row.id,
             text: values.utt,
             label: values.intent,
@@ -144,8 +147,8 @@ mod tests {
     #[test]
     fn splits_drop_test_and_reject_duplicate_ids() {
         let data = br#"{"locale":"fa","partition":"test","id":"a"}
-{"locale":"fa","partition":"train","id":"b","utt":"go 1","intent":"a"}
-{"locale":"fa","partition":"dev","id":"c","utt":"GO 2","intent":"a"}"#;
+{"locale":"fa","partition":"train","id":"b","utt":"go 1","intent":"a","scenario":"s"}
+{"locale":"fa","partition":"dev","id":"c","utt":"GO 2","intent":"a","scenario":"s"}"#;
         let mut c = parse("fa", data).unwrap();
         assert_eq!((c.train.len(), c.dev.len()), (1, 1));
         assert!(parse("nl", data).is_err());

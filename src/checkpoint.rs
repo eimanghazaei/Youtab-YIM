@@ -26,6 +26,7 @@ impl Tensor {
 /// A speech checkpoint can only be constructed by the pinned admission path.
 pub struct Master {
     tensors: BTreeMap<String, Tensor>,
+    pub(crate) pieces: Vec<String>,
 }
 impl Master {
     /// Lookup preserves the original checkpoint names.
@@ -120,10 +121,11 @@ pub fn load(pack: &str) -> Checked<Master> {
         }
     }
     resource(&format!("{dir}tokenizer/own.json"))?;
-    decode(&resource(&file)?, expected)
+    let pieces = serde_json::from_value(tokens).map_err(|_| "token list")?;
+    decode(&resource(&file)?, expected, pieces)
 }
 
-fn decode(data: &[u8], expected: &Value) -> Checked<Master> {
+fn decode(data: &[u8], expected: &Value, pieces: Vec<String>) -> Checked<Master> {
     let length = u64::from_le_bytes(
         data.get(..8)
             .ok_or("header")?
@@ -183,5 +185,5 @@ fn decode(data: &[u8], expected: &Value) -> Checked<Master> {
     if cursor != data.len() - end {
         return Err("trailing bytes");
     }
-    Ok(Master { tensors })
+    Ok(Master { tensors, pieces })
 }

@@ -134,17 +134,25 @@ Mark each task complete only after recording evidence in its milestone report. E
 
 #### M03 — Original TinyASR weight audit for fa, nl and en
 
+[FP32 speech results and trilingual MLM pilot](docs/encoders.md)
+
 [In progress — speech components](docs/M03.md)
 
-- [ ] Rebuild the matching speech features and decoder in Rust. Measure FP32 first.
+- [x] Rebuild the matching speech features and decoder in Rust. Measure FP32 first.
 - [ ] For each pack record provenance, intermediate output parity, transcript, WER and timing for streaming and files.
+
+- [ ] Diagnose standalone fa accuracy and complete speaker-separated evaluation. Keep Dutch audio blocked pending an original master.
 
 #### M04 — Corpus preparation, tokenizer and text encoder training from section 4
 
+[FP32 speech results and trilingual MLM pilot](docs/encoders.md)
+
 [M04–M05 multilingual text baseline and limits](docs/text-baseline.md)
 
-- [ ] Record the split, MLM training, seed and data version.
-- [ ] Recover original text offsets, Persian zero-width non-joiners, numbers and unknown words. Report validation loss.
+- [x] Record the split, MLM training, seed and data version.
+- [x] Recover original text offsets, Persian zero-width non-joiners, numbers and unknown words. Report validation loss.
+
+- [ ] Review cross-scenario paraphrases, verify SentencePiece interoperability and train the full 12-layer target.
 
 #### M05 — Intent, entity and negation training with near matches
 
