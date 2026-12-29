@@ -134,6 +134,8 @@ Mark each task complete only after recording evidence in its milestone report. E
 
 #### M03 — Original TinyASR weight audit for fa, nl and en
 
+[In progress — speech components](docs/M03.md)
+
 - [ ] Rebuild the matching speech features and decoder in Rust. Measure FP32 first.
 - [ ] For each pack record provenance, intermediate output parity, transcript, WER and timing for streaming and files.
 

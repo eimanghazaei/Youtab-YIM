@@ -1,5 +1,7 @@
 # Import reconciliation
 
+[فارسی](import.fa.md)
+
 The source archive was read in place. Its 17 entries were integrated into one root. The local resources directory was excluded from extraction and publication. All 75 inventory SHA-256 values matched before import. No duplicate download was needed.
 
 | File | Reconciliation |
