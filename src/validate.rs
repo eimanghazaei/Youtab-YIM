@@ -49,25 +49,10 @@ fn parameters(op: &Operation, entry: &registry::Entry, missing: &HashSet<(&str, 
     }
     match entry.id.as_str() {
         "payment" => {
-            let (whole, fraction) = p
-                .amount
-                .as_deref()
-                .and_then(|v| v.split_once('.'))
-                .ok_or("decimal amount")?;
-            if whole.is_empty()
-                || whole.len() > 16
-                || fraction.len() != 2
-                || !whole
-                    .bytes()
-                    .chain(fraction.bytes())
-                    .all(|b| b.is_ascii_digit())
-                || !p
-                    .currency
-                    .as_deref()
-                    .is_some_and(|c| c.len() == 3 && c.bytes().all(|b| b.is_ascii_uppercase()))
-            {
-                return Err("invalid money");
-            }
+            crate::money::Money::parse(
+                p.amount.as_deref().ok_or("amount")?,
+                p.currency.as_deref().ok_or("currency")?,
+            )?;
         }
         "reminder.create" => {
             if !matches!(p.hour, Some(1..=12))

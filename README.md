@@ -1,12 +1,12 @@
 # Youtab Intent Model | Start here
 
-[M04–M05 multilingual text baseline and limits](docs/text-baseline.md)
-
 [فارسی](README-FA.md) · [Contributor instructions](AGENTS.md) · [Task list](TODO.md) · [Security policy](.github/SECURITY.md)
 
 **Copyright © 2026 Youtab B.V. All rights reserved.** [Proprietary license](LICENSE).
 
 YIM is an offline Rust research project for Persian, Dutch and English speech and text. This repository contains source code, specifications and synthetic examples. Local model files, corpora and training outputs are excluded.
+
+[Engineering reports](docs/components.md) · [Text baseline](docs/text-baseline.md)
 
 ## Current status
 

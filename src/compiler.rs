@@ -7,6 +7,13 @@ use serde::Serialize;
 #[serde(transparent)]
 pub struct Dsl(SemanticIr);
 
+impl Dsl {
+    /// Inspect a plan without exposing a mutable or authorized operation.
+    pub fn plan(&self) -> &SemanticIr {
+        &self.0
+    }
+}
+
 /// Preserve all ambiguity and prohibitions without predicting missing labels.
 pub fn annotate(record: Annotation) -> Result<SemanticIr, &'static str> {
     let end = record.text.len();
@@ -48,7 +55,25 @@ pub fn annotate(record: Annotation) -> Result<SemanticIr, &'static str> {
 }
 
 /// Revalidate even if an IR was edited between construction and compilation.
-pub fn compile(plan: SemanticIr) -> Result<Dsl, &'static str> {
+pub fn compile(mut plan: SemanticIr) -> Result<Dsl, &'static str> {
+    if plan.operations.len() > 128 || plan.operations.iter().any(|op| op.depends_on.len() > 128) {
+        return Err("graph size");
+    }
+    let mut pending = std::mem::take(&mut plan.operations);
+    let mut sorted = Vec::with_capacity(pending.len());
+    let mut known = std::collections::HashSet::new();
+    while !pending.is_empty() {
+        let next = pending
+            .iter()
+            .position(|op| op.depends_on.iter().all(|id| known.contains(id)))
+            .ok_or("cycle or missing dependency")?;
+        let node = pending.remove(next);
+        if !known.insert(node.id.clone()) {
+            return Err("duplicate id");
+        }
+        sorted.push(node);
+    }
+    plan.operations = sorted;
     validate(&plan)?;
     Ok(Dsl(plan))
 }

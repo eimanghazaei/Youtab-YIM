@@ -155,40 +155,56 @@ Mark each task complete only after recording evidence in its milestone report. E
 
 #### M06 — Audio adapter and 512-dimensional alignment
 
+[Component evidence and open requirements](docs/components.md)
+
 - [ ] Compare transcript, direct speech and fused paths on identical examples.
 - [ ] Measure how each path contributes to intent errors and WER degradation.
 
 #### M07 — Multi-operation graph construction
 
+[Component evidence and open requirements](docs/components.md)
+
 - [ ] Extract dependencies, corrections, cancellations and condition scope from spans.
-- [ ] Produce four nodes for the invoice example and block sending until approved.
+- [x] Produce four nodes for the invoice example and block sending until approved.
 
 #### M08 — Dynamic capability registration and ranking
+
+[Component evidence and open requirements](docs/components.md)
 
 - [ ] Evaluate exact indexing, BM25, fusion and reranking on similar capabilities.
 - [ ] Record Top-1, Recall@5 and behavior for unknown capabilities against a fixed catalog revision.
 
 #### M09 — IR to AST and DSL in Rust
 
+[Component evidence and open requirements](docs/components.md)
+
 - [ ] Implement the seven section 7 checks and cycle detection.
-- [ ] Reject invalid output and turn ambiguities into clarification requests.
+- [x] Reject invalid output and turn ambiguities into clarification requests.
 
 #### M10 — Connect calculations, authorization and local tools
 
-- [ ] Exercise the test receipt tool with denial, expiration, cancellation and repeated execution.
-- [ ] Confirm zero unauthorized effects and no duplicate effect when replaying the same request.
+[Component evidence and open requirements](docs/components.md)
+
+- [x] Exercise the test receipt tool with denial, expiration, cancellation and repeated execution.
+- [x] Confirm zero unauthorized effects and no duplicate effect when replaying the same request.
 
 #### M11 — Complete the three language packs and test adding a language
+
+[Component evidence and open requirements](docs/components.md)
 
 - [ ] Test version compatibility, code-switching and rollback to the previous pack.
 - [ ] Record quality regressions for each language and response times before and after the addition.
 
 #### M12 — Profile CPU, CUDA and Metal on available hardware
 
+[Component evidence and open requirements](docs/components.md)
+
 - [ ] Evaluate FP16 after the FP32 baseline. Separate load and queue costs.
 - [ ] Produce the section 17 table with quality, RAM and VRAM. Identify untested hardware explicitly.
 
 #### M13 — Independent evaluation and local offline release package
+
+[Component evidence and open requirements](docs/components.md)
 
 - [ ] Test on untouched data and verify clean installation and version rollback.
 - [ ] Record evidence, results and status per language for every metric in sections 16 and 17.

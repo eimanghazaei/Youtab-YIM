@@ -160,11 +160,15 @@ Establish the text baseline with F1 and a confusion matrix per language.
 
 #### M06 — Audio adapter and 512-dimensional alignment
 
+[Component evidence and open requirements](docs/components.md)
+
 Compare transcript, direct speech and fused paths on identical examples.
 
 **Completion criterion** — Measure how each path contributes to intent errors and WER degradation.
 
 #### M07 — Multi-operation graph construction
+
+[Component evidence and open requirements](docs/components.md)
 
 Extract dependencies, corrections, cancellations and condition scope from spans.
 
@@ -172,11 +176,15 @@ Extract dependencies, corrections, cancellations and condition scope from spans.
 
 #### M08 — Dynamic capability registration and ranking
 
+[Component evidence and open requirements](docs/components.md)
+
 Evaluate exact indexing, BM25, fusion and reranking on similar capabilities.
 
 **Completion criterion** — Record Top-1, Recall@5 and behavior for unknown capabilities against a fixed catalog revision.
 
 #### M09 — IR to AST and DSL in Rust
+
+[Component evidence and open requirements](docs/components.md)
 
 Implement the seven section 7 checks and cycle detection.
 
@@ -184,11 +192,15 @@ Implement the seven section 7 checks and cycle detection.
 
 #### M10 — Connect calculations, authorization and local tools
 
+[Component evidence and open requirements](docs/components.md)
+
 Exercise the test receipt tool with denial, expiration, cancellation and repeated execution.
 
 **Completion criterion** — Confirm zero unauthorized effects and no duplicate effect when replaying the same request.
 
 #### M11 — Complete the three language packs and test adding a language
+
+[Component evidence and open requirements](docs/components.md)
 
 Test version compatibility, code-switching and rollback to the previous pack.
 
@@ -196,11 +208,15 @@ Test version compatibility, code-switching and rollback to the previous pack.
 
 #### M12 — Profile CPU, CUDA and Metal on available hardware
 
+[Component evidence and open requirements](docs/components.md)
+
 Evaluate FP16 after the FP32 baseline. Separate load and queue costs.
 
 **Completion criterion** — Produce the section 17 table with quality, RAM and VRAM. Identify untested hardware explicitly.
 
 #### M13 — Independent evaluation and local offline release package
+
+[Component evidence and open requirements](docs/components.md)
 
 Test on untouched data and verify clean installation and version rollback.
 

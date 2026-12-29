@@ -1,14 +1,14 @@
 # Youtab Intent Model | شروع از اینجا
 
-[خط پایهٔ متن سه‌زبانه و محدودیت‌های M04 و M05](docs/text-baseline-FA.md)
-
 [English design](DESIGN-18.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Codex](CODEX-START.md) · [مجوز فارسی](LICENSE-FA.md) · [امنیت](.github/SECURITY-FA.md)
 
 [English README](README.md) · [English instructions](AGENTS.md) · [English task list](TODO.md)
 
 **Copyright © 2026 Youtab B.V. All rights reserved.** [Proprietary license](LICENSE).
 
-YIM is an offline Rust research project for Persian, Dutch and English speech and text. This repository contains source code, specifications and synthetic examples. Local model files, corpora and training outputs are excluded. [Security policy](.github/SECURITY.md).
+YIM پروژهٔ پژوهشی آفلاین Rust برای گفتار و متن فارسی، هلندی و انگلیسی است. مخزن شامل کد، مشخصات و مثال‌های مصنوعی است. وزن‌های محلی، پیکره‌ها و نتایج آموزش منتشر نمی‌شوند. [سیاست امنیتی](.github/SECURITY-FA.md).
+
+[گزارش اجزای مهندسی](docs/components-FA.md) · [خط پایهٔ متن](docs/text-baseline-FA.md)
 
 ## شرح نسخهٔ اولیه پیش از ادغام
 
@@ -35,7 +35,7 @@ YIM is an offline Rust research project for Persian, Dutch and English speech an
 
 نام پایه برای نسخهٔ انگلیسی است و نام هر نسخهٔ فارسی به `-FA.md` ختم می‌شود. [روش به‌روزرسانی دوزبانه](docs/translation-FA.md) و [نتیجهٔ اجزای گفتار](docs/M03-FA.md) را ببینید.
 
-قراردادهای سه‌زبانه و اعتبارسنجی محلی تکمیل شده‌اند. [شواهد M01](docs/M01-FA.md)، [مرجع عددی M02 و بررسی وزن‌ها](docs/M02-FA.md) و [تطبیق نسخه‌ها](docs/import-FA.md) را ببینید. متن بعدی سابقهٔ شروع پروژه است.
+قراردادهای سه‌زبانه و اعتبارسنجی محلی تکمیل شده‌اند. آزمون‌های عددی کوچک FP32 و بارگذاری وزن‌های اصلی فارسی و انگلیسی‌ـ‌فارسی موفق بودند. گفتار هلندی به دلیل بازیابی وزن از مدل کوانتایزشده مسدود است. خط فرمان فقط ورودی برچسب‌خورده می‌پذیرد. فهم عصبی و عملکرد محصول هنوز تأیید نشده‌اند. [شواهد M01](docs/M01-FA.md)، [مرجع عددی M02 و بررسی وزن‌ها](docs/M02-FA.md) و [تطبیق نسخه‌ها](docs/import-FA.md) را ببینید. متن بعدی سابقهٔ شروع پروژه است.
 
 ### سابقهٔ نسخهٔ ZIP
 
