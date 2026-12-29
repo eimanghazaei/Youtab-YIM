@@ -1,0 +1,13 @@
+{
+  "text": "فردا ساعت پنج به علی یادآوری کن",
+  "language": "fa",
+  "intent": "reminder.create",
+  "entities": {
+    "recipient": "علی",
+    "date": "tomorrow",
+    "hour": 5
+  },
+  "ambiguity": [
+    "am_or_pm"
+  ]
+}

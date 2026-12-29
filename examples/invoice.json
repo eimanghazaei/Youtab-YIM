@@ -1,0 +1,50 @@
+{
+  "dsl_version": "1.0",
+  "language": "fa",
+  "status": "needs_clarification",
+  "operations": [
+    {
+      "id": "op_1",
+      "intent": "invoice.search",
+      "parameters": {
+        "payment_status": "unpaid",
+        "period": "previous_calendar_month"
+      }
+    },
+    {
+      "id": "op_2",
+      "intent": "finance.sum",
+      "inputs": {
+        "invoices": {
+          "ref": "op_1.results"
+        }
+      },
+      "depends_on": ["op_1"]
+    },
+    {
+      "id": "op_3",
+      "intent": "report.generate",
+      "parameters": {
+        "format": "pdf"
+      },
+      "depends_on": ["op_1", "op_2"]
+    },
+    {
+      "id": "op_4",
+      "intent": "message.send",
+      "parameters": {
+        "recipient_role": "manager"
+      },
+      "depends_on": ["op_3"],
+      "constraints": {
+        "approval_required": true
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "operation": "op_4",
+      "field": "recipient_identity"
+    }
+  ]
+}
