@@ -141,12 +141,16 @@ Mark each task complete only after recording evidence in its milestone report. E
 
 #### M04 — Corpus preparation, tokenizer and text encoder training from section 4
 
+[M04–M05 multilingual text baseline and limits](docs/text-baseline.md)
+
 - [ ] Record the split, MLM training, seed and data version.
 - [ ] Recover original text offsets, Persian zero-width non-joiners, numbers and unknown words. Report validation loss.
 
 #### M05 — Intent, entity and negation training with near matches
 
-- [ ] Establish the text baseline with F1 and a confusion matrix per language.
+[M04–M05 multilingual text baseline and limits](docs/text-baseline.md)
+
+- [x] Establish the text baseline with F1 and a confusion matrix per language.
 - [ ] Demonstrate that the model distinguishes making a payment, checking a payment and changing the amount.
 
 #### M06 — Audio adapter and 512-dimensional alignment

@@ -144,11 +144,15 @@ Rebuild the matching speech features and decoder in Rust. Measure FP32 first.
 
 #### M04 — Corpus preparation, tokenizer and text encoder training from section 4
 
+[M04–M05 multilingual text baseline and limits](docs/text-baseline.md)
+
 Record the split, MLM training, seed and data version.
 
 **Completion criterion** — Recover original text offsets, Persian zero-width non-joiners, numbers and unknown words. Report validation loss.
 
 #### M05 — Intent, entity and negation training with near matches
+
+[M04–M05 multilingual text baseline and limits](docs/text-baseline.md)
 
 Establish the text baseline with F1 and a confusion matrix per language.
 

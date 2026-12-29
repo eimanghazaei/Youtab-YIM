@@ -77,6 +77,15 @@ impl Head {
     pub fn position(&self) -> (u64, u64) {
         (self.step, self.cursor)
     }
+    /// Euclidean norm of the last momentum vector. With zero momentum this is the gradient norm.
+    pub fn velocity_norm(&self) -> f64 {
+        self.velocity
+            .data()
+            .iter()
+            .map(|&x| f64::from(x).powi(2))
+            .sum::<f64>()
+            .sqrt()
+    }
     /// Return unnormalized class scores.
     pub fn logits(&self, batch: &Matrix) -> Result<Matrix, &'static str> {
         batch.matmul(&self.weights)

@@ -1,5 +1,7 @@
 # Youtab Intent Model | شروع از اینجا
 
+[خط پایهٔ متن سه‌زبانه و محدودیت‌های M04 و M05](docs/text-baseline-FA.md)
+
 [English design](DESIGN-18.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Codex](CODEX-START.md) · [مجوز فارسی](LICENSE-FA.md) · [امنیت](.github/SECURITY-FA.md)
 
 [English README](README.md) · [English instructions](AGENTS.md) · [English task list](TODO.md)

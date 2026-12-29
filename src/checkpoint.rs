@@ -1,14 +1,8 @@
 //! The only ASR training inputs are pinned original TinyASR masters.
 //! Local audit digests are part of the reviewed source. No network or arbitrary path input.
+use crate::resources::read_verified;
 use serde_json::Value;
-use sha2::{Digest, Sha256};
-use std::{
-    collections::BTreeMap,
-    fs,
-    io::Read,
-    path::{Component, Path},
-};
-
+use std::collections::BTreeMap;
 const INVENTORY: &str = "445af51f222b1c6097fc146219931234f8771c45caff74075b68e9b7f2302861";
 const SHAPES: &str = "c6e1aed293fb9c5c9c4e0e2632803e5a5e84feb99b09aae62e71e6c1642a22d2";
 const REVISION: &str = "0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239";
@@ -47,42 +41,6 @@ impl Master {
     }
 }
 
-fn read_verified(path: &str, limit: u64, digest: &str) -> Checked<Vec<u8>> {
-    let mut full = Path::new(env!("CARGO_MANIFEST_DIR")).to_owned();
-    for component in Path::new("resources")
-        .components()
-        .chain(Path::new(path).components())
-    {
-        let Component::Normal(name) = component else {
-            return Err("invalid resource path");
-        };
-        full.push(name);
-        let info = fs::symlink_metadata(&full).map_err(|_| "missing resource")?;
-        if info.is_symlink() {
-            return Err("resource link");
-        }
-        #[cfg(windows)]
-        {
-            use std::os::windows::fs::MetadataExt;
-            if info.file_attributes() & 0x400 != 0 {
-                return Err("resource reparse point");
-            }
-        }
-    }
-    let file = fs::File::open(full).map_err(|_| "open resource")?;
-    let info = file.metadata().map_err(|_| "resource metadata")?;
-    if !info.is_file() || info.len() > limit {
-        return Err("resource limit");
-    }
-    let mut bytes = Vec::with_capacity(info.len() as usize);
-    file.take(limit + 1)
-        .read_to_end(&mut bytes)
-        .map_err(|_| "resource read")?;
-    if bytes.len() as u64 > limit || format!("{:x}", Sha256::digest(&bytes)) != digest {
-        return Err("resource integrity");
-    }
-    Ok(bytes)
-}
 fn parse(bytes: &[u8]) -> Checked<Value> {
     serde_json::from_slice(bytes).map_err(|_| "resource schema")
 }
