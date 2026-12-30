@@ -148,6 +148,8 @@ Mark each task complete only after recording evidence in its milestone report. E
 
 #### M04 — Corpus preparation, tokenizer and text encoder training from section 4
 
+[Frozen training and command evaluation](docs/mixed.md)
+
 [Persian ASR correction and full text training](docs/fa-full.md)
 
 [FP32 speech results and trilingual MLM pilot](docs/encoders.md)
@@ -159,10 +161,13 @@ Mark each task complete only after recording evidence in its milestone report. E
 
 - [x] Start the full 12-layer FP32 run for fa, nl and en and verify checkpoint recovery.
 - [x] Launch the educational and conversational FP32 runs and restore each first checkpoint.
-- [ ] Compare the three runs on common held-out data and review conversational register and privacy.
+- [x] Compare three branches on shared dev data and launch isolated FP32 corrections with the original encoder frozen.
+- [ ] Audit conversational register, privacy and cross-source leakage before any promotion.
 - [ ] Review cross-scenario paraphrases, verify SentencePiece interoperability and complete and evaluate all six epochs.
 
 #### M05 — Intent, entity and negation training with near matches
+
+[Frozen training and command evaluation](docs/mixed.md)
 
 [M04–M05 multilingual text baseline and limits](docs/text-baseline.md)
 

@@ -1,5 +1,7 @@
 //! Shared FP32 masked language encoder with tied input and output weights.
 mod block;
+mod frozen;
+pub use frozen::{Adjustment, Score};
 mod snapshot;
 use ndarray::Array2;
 

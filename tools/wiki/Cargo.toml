@@ -1,0 +1,16 @@
+[package]
+name = "yim-wiki-import"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license-file = "../../LICENSE"
+
+# Keep the offline import dependencies out of the training checkpoint identity.
+[workspace]
+
+[dependencies]
+parquet = { version = "58", default-features = false, features = ["snap"] }
+sha2 = "0.10.9"
+
+[lints.rust]
+unsafe_code = "forbid"

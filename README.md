@@ -1,5 +1,7 @@
 # Youtab Intent Model | Start here
 
+[Frozen training and command evaluation](docs/mixed.md)
+
 [Persian ASR correction and full text training](docs/fa-full.md)
 
 [FP32 speech results and trilingual MLM pilot](docs/encoders.md)

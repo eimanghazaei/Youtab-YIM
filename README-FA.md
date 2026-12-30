@@ -1,5 +1,7 @@
 # Youtab Intent Model | شروع از اینجا
 
+[آموزش با وزن ثابت و ارزیابی دستورها](docs/mixed-FA.md)
+
 [اصلاح گفتار فارسی و شروع آموزش کامل متن](docs/fa-full-FA.md)
 
 [نتایج گفتار FP32 و آموزش آزمایشی MLM سه‌زبانه](docs/encoders-FA.md)

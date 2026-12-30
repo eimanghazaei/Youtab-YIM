@@ -42,22 +42,22 @@
     "persian_prose": "2b960f8fd935a8a7635490c69a467c64f330dcf14b4b8cf782638176914122f7"
   },
   "README.md": {
-    "english": "9b7c16ae4a795393b200050beacafdac3e3b0359edc3aed0b7a8bd884b3f6f64",
-    "persian": "0cdcb56ec7a42f50dc300aae3ab3257950e3d5a6b2502c7c459d599b999fa5e8",
-    "english_prose": "9b7c16ae4a795393b200050beacafdac3e3b0359edc3aed0b7a8bd884b3f6f64",
-    "persian_prose": "0cdcb56ec7a42f50dc300aae3ab3257950e3d5a6b2502c7c459d599b999fa5e8"
+    "english": "108aff30129b04be23ebbf7b15d3c19809ddbd338ef99e2c405af64b8248eaf0",
+    "persian": "b89c0ce5ca467df361e75a2d8ed0bff41dbc6fa0ce91d0390a1845a3ddd75776",
+    "english_prose": "108aff30129b04be23ebbf7b15d3c19809ddbd338ef99e2c405af64b8248eaf0",
+    "persian_prose": "b89c0ce5ca467df361e75a2d8ed0bff41dbc6fa0ce91d0390a1845a3ddd75776"
   },
   "ROADMAP.md": {
-    "english": "8949b0dfe7782b878dd7cf61a488d47a11a1a6d7d7b3da7686800492b10f7ad8",
-    "persian": "21287d39ee406ae0e1da5fb72ef98fc18a757d350842cb356cbdf65863b334aa",
-    "english_prose": "8949b0dfe7782b878dd7cf61a488d47a11a1a6d7d7b3da7686800492b10f7ad8",
-    "persian_prose": "21287d39ee406ae0e1da5fb72ef98fc18a757d350842cb356cbdf65863b334aa"
+    "english": "7a2a2567a7d27a39f6079cfbbe96c15a33ad3cdbcbf20884497a1d39cb52c2c6",
+    "persian": "080e53e38d922b6d331e100b6d86082f57e7461834a55f32b4a56dd38a7343e8",
+    "english_prose": "7a2a2567a7d27a39f6079cfbbe96c15a33ad3cdbcbf20884497a1d39cb52c2c6",
+    "persian_prose": "080e53e38d922b6d331e100b6d86082f57e7461834a55f32b4a56dd38a7343e8"
   },
   "TODO.md": {
-    "english": "f1b89c2d01e89ebbe745d7972a35565f458b9ff1f913fb1e4ecd16d85f686c2f",
-    "persian": "81c96a50112b06bd9e6300e5d90eec1284999f57ab37cfd354182313998eb3e8",
-    "english_prose": "d13fd4beac07adfb939480f44a931778eda5a1b44dd3e914a63d802576b1010a",
-    "persian_prose": "1e502945e55437d1235260ff504d5577c8f6d974638407766efcfdef371b057a"
+    "english": "44211a278bd3b89d3fbb1bb6ea0cbeb9a5da82fe3ea67a94c885cecb9fb96efc",
+    "persian": "031fb3305c36e848efa989053b071f2dc0449b008bc58049b8a6122db34cac4b",
+    "english_prose": "22239f4fda74982f12385c19b00955bad449c19ea578d58f7bb33d421342d6b6",
+    "persian_prose": "2c07f4910a9e3cf43047f0f27cae18e395f4d5af2ed5eae7ec8246192c285c28"
   },
   "docs/M01.md": {
     "english": "f5163df247c0909dfa75a4e43ccc9ece544380cf86fbe8fd4f24ef07a9d3b018",
@@ -100,6 +100,12 @@
     "persian": "635d388c1683a27aa3d7b4d2464fc3272d6e6c2a74e37fa51755be649f1a10cf",
     "english_prose": "5ef92ce83f33f826e89ce2252672f716b781bf2e81e3de741e0e18aad3ca9cfc",
     "persian_prose": "635d388c1683a27aa3d7b4d2464fc3272d6e6c2a74e37fa51755be649f1a10cf"
+  },
+  "docs/mixed.md": {
+    "english": "00cc331ec61c4470fe62add7bb35980e8139b67a486aecfa5f7b9b17cf1f9417",
+    "persian": "72aa126b0f506718cc32b650c570773da6c91ca291fe09ad5da899582d929e39",
+    "english_prose": "00cc331ec61c4470fe62add7bb35980e8139b67a486aecfa5f7b9b17cf1f9417",
+    "persian_prose": "72aa126b0f506718cc32b650c570773da6c91ca291fe09ad5da899582d929e39"
   },
   "docs/text-baseline.md": {
     "english": "ea8d94750135921f1c8b252a9a433b1e214428c447f0e85f01841dbb08fc46f1",
