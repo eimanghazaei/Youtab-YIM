@@ -174,6 +174,8 @@ Establish the text baseline with F1 and a confusion matrix per language.
 
 #### M06 — Audio adapter and 512-dimensional alignment
 
+The [component report](docs/components.md) records retrieval on 24 FLEURS recordings. Speech intent evaluation remains open.
+
 [Component evidence and open requirements](docs/components.md)
 
 Compare transcript, direct speech and fused paths on identical examples.

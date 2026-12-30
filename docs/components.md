@@ -4,11 +4,35 @@
 
 Base and rollback point 80b9f5b. This report covers partial work for M06–M12 and the M13 release decision. Changes are in src/{retrieval,compiler,money,receipt,validate,packs,lib}.rs, tests/{control,packs}.rs and examples/profile.rs. The independent language and speech reports are [here](text-baseline.md) and [here](M03.md).
 
+## M06 | Paired audio baseline, 2026-12-30
+
+Run `cargo test --release --locked --test paired paired_fleurs -- --ignored --nocapture` on Windows x64 CPU with [FLEURS dev](encoders.md) and [full 1500](mixed.md). Rollback point `58ce022`. In `tests/paired.rs` compare the same 12 recordings per language against their 12 text references. Use the original en-fa model in file mode. Mean-pool 512-dimensional states and normalize each vector. Compare the encoded transcript, direct acoustic states and equal-weight fusion by cosine. Ties take the worst rank. The manifest, WAV decoder and edit distance moved from `src/acoustic/validation.rs` into `src/acoustic/validation/fleurs.rs`.
+
+Each retrieval cell gives Top-1 and Recall@5 hit counts separated by a slash, both out of 12. WER is edit count over reference words for the transcript only. Paired p95 is the slowest of 12 complete feature, recognition, text and fusion passes in ms, excluding I/O, model loading, reference encoding and ranking. Concurrent builds may affect timing.
+
+| Language | WER | Transcript hits | Direct hits | Fused hits | p95 ms |
+|---|---|---|---|---|---|
+| fa | 43/255 (16.86%) | 12/12 | 1/4 | 10/11 | 2758 |
+| en | 27/271 (9.96%) | 12/12 | 1/5 | 9/12 | 1289 |
+| nl | BLOCKED | — | — | — | — |
+
+**PASS for measurement, M06 open.** Fusion lost two and three first-place hits. Do not enable it. Independent speech and text representations have no learned alignment here. FLEURS has no product intent, field or prohibition labels. Intent errors, semantic exact match, F1, coverage, abstention and calibration remain unknown. Dutch requires original speech FP32. Next obtain independent paired commands with separate speakers, scenarios and paraphrase families. Keep dev recordings out of training and release packages.
+
+Formatting, check, Clippy, security, smoke and 52 root tests passed. Nine were ignored by default, including the paired test run separately above. Largest project source 496 lines. OWASP 2025 review for this local test follows.
+
+| Control | Evidence |
+|---|---|
+| A01, A02 | Fixed local resources, reparse checks, offline only |
+| A03, A08 | No new dependencies, pinned FP32 packs, vocabulary, TSV and WAV digests |
+| A04, A07 | No credentials, identity or operations in scope |
+| A05, A06 | Typed decoding, unique reference, byte and 2048-state limits |
+| A09, A10 | Aggregate logs only, reject missing pairs, empty or nonfinite states and unsupported weights |
+
 ## Scope by milestone
 
 | Milestone | Executed | Outstanding |
 |---|---|---|
-| M06 | Finite normalized 512-element vectors, cosine and equal-weight fusion | Train speech adapter and measure paired alignment. The test vectors are synthetic. |
+| M06 | Finite normalized 512-element vectors, cosine and equal-weight fusion | Train speech adapter and measure paired alignment. The initial test vectors were synthetic. See the real baseline above. |
 | M07 | Topological ordering of four annotated nodes and cycle rejection | Extract relationships and condition scope from speech and text. |
 | M08 | Dynamic insertion, bounded exact search, BM25, reciprocal rank fusion, version mismatch and empty results | Evaluate trained embeddings and reranking on real similar capabilities. Synthetic hits do not establish accuracy. |
 | M09 | Ordered typed operations, schema, dependencies, references, constraints and evidence validation | Full semantic agreement with the request and all seven levels on learned outputs. |
