@@ -2,7 +2,7 @@
 use std::io::{self, Read};
 use yim::{
     contract::{Request, Source},
-    understanding::Analyzer,
+    understanding::{Analyzer, Reference},
 };
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut raw = vec![];
@@ -17,7 +17,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if r.version != "1.0" {
         return Err("version".into());
     }
-    let frames = Analyzer::open(r.language)?.parse(&text, true)?;
+    let frames = match std::env::args().nth(1).as_deref() {
+        None => Analyzer::open(r.language)?.parse(&text, true)?,
+        // Closed-set ablation only. This returns the unchanged head decisions without safety routing.
+        Some("--fields-only") => Reference::open(r.language)?.fields_only(&text)?,
+        Some("--reference") => Reference::open(r.language)?.parse(&text, true)?,
+        _ => return Err("unknown mode".into()),
+    };
     serde_json::to_writer(io::stdout().lock(), &frames)?;
     Ok(())
 }

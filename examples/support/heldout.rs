@@ -88,7 +88,7 @@ fn register(s: &str, lang: Language) -> Option<usize> {
     }
 }
 
-pub fn select(lang: Language) -> Run<Vec<Case>> {
+fn dataset(lang: Language) -> Run<(&'static str, Vec<u8>)> {
     let (locale, hash) = match lang {
         Language::Fa => (
             "fa-IR",
@@ -104,6 +104,77 @@ pub fn select(lang: Language) -> Run<Vec<Case>> {
         ),
     };
     let raw = read_verified(&format!("MASSIVE/1.1/data/{locale}.jsonl"), 16 << 20, hash)?;
+    Ok((locale, raw))
+}
+
+/// Only development IDs retained by the existing cross-language deduplication.
+/// Also exclude exact normalized train templates and repeated dev templates.
+pub fn development(lang: Language, corpus: &yim::corpus::Corpus) -> Run<Vec<Case>> {
+    let (locale, raw) = dataset(lang)?;
+    if locale != corpus.language {
+        return Err("development language".into());
+    }
+    let ids: BTreeSet<_> = corpus.dev.iter().map(|r| r.id.as_str()).collect();
+    let mut dev = vec![];
+    let mut shapes = BTreeSet::new();
+    #[derive(Deserialize)]
+    struct Split {
+        partition: String,
+    }
+    for line in raw.split(|b| *b == b'\n').filter(|l| !l.is_empty()) {
+        if serde_json::from_slice::<Split>(line)?.partition == "test" {
+            continue;
+        }
+        let r: Row = serde_json::from_slice(line)?;
+        if let Some((c, shape)) = annotation(&r) {
+            if r.partition == "train" {
+                shapes.insert(shape);
+            } else if r.partition == "dev" && ids.contains(r.id.as_str()) {
+                dev.push((c, shape));
+            }
+        }
+    }
+    let cases: Vec<_> = dev
+        .into_iter()
+        .filter_map(|(c, shape)| shapes.insert(shape).then_some(c))
+        .collect();
+    if cases.is_empty() {
+        return Err("empty development split".into());
+    }
+    Ok(cases)
+}
+
+pub fn select(lang: Language) -> Run<Vec<Case>> {
+    Ok(batch(lang, &BTreeSet::new())?.0)
+}
+
+/// Reserve every earlier parallel ID in all three languages before new scoring.
+pub fn fresh() -> Run<Vec<(Language, Vec<Case>)>> {
+    let langs = [Language::Fa, Language::Nl, Language::En];
+    let mut reserved = BTreeSet::new();
+    for lang in langs {
+        reserved.extend(batch(lang, &BTreeSet::new())?.1);
+    }
+    langs
+        .into_iter()
+        .map(|lang| {
+            let (cases, ids) = batch(lang, &reserved)?;
+            if !ids.is_disjoint(&reserved) {
+                return Err("parallel overlap".into());
+            }
+            Ok((lang, cases))
+        })
+        .collect()
+}
+
+fn batch(lang: Language, reserved: &BTreeSet<String>) -> Run<(Vec<Case>, BTreeSet<String>)> {
+    let (locale, raw) = dataset(lang)?;
+    let targets = if reserved.is_empty() {
+        [50, 50]
+    } else {
+        [35, 65]
+    };
+    let mut selected = BTreeSet::new();
     let mut seen = BTreeSet::new();
     let mut shapes = BTreeSet::new();
     let mut unique = BTreeSet::new();
@@ -113,7 +184,7 @@ pub fn select(lang: Language) -> Run<Vec<Case>> {
         if r.locale != locale || !unique.insert(r.id.clone()) {
             return Err("identity".into());
         }
-        if r.partition != "test" {
+        if r.partition != "test" || reserved.contains(&r.id) {
             seen.insert(key(&r.utt));
             if let Some((_, shape)) = annotation(&r) {
                 shapes.insert(shape);
@@ -139,12 +210,16 @@ pub fn select(lang: Language) -> Run<Vec<Case>> {
     let mut ids = Sha256::new();
     let mut scenarios = BTreeSet::new();
     for (_, group, id, scenario, case, shape) in pool {
-        if groups[group].len() == 50 || shapes.contains(&shape) || seen.contains(&key(&case.text)) {
+        if groups[group].len() == targets[group]
+            || shapes.contains(&shape)
+            || seen.contains(&key(&case.text))
+        {
             continue;
         }
         seen.insert(key(&case.text));
         shapes.insert(shape);
         ids.update(format!("{group}:{id}\n"));
+        selected.insert(id);
         scenarios.insert(scenario);
         groups[group].push(case);
     }
@@ -155,10 +230,10 @@ pub fn select(lang: Language) -> Run<Vec<Case>> {
         scenarios.len(),
         ids.finalize()
     );
-    if groups.iter().any(|g| g.len() != 50) {
+    if [groups[0].len(), groups[1].len()] != targets {
         return Err("insufficient heldout".into());
     }
-    Ok(groups.into_iter().flatten().collect())
+    Ok((groups.into_iter().flatten().collect(), selected))
 }
 #[cfg(test)]
 mod tests {

@@ -9,7 +9,7 @@ use heldout::{norm, Case};
 use std::{collections::BTreeMap, time::Instant};
 use yim::{
     contract::Language,
-    understanding::{understand, Analyzer, Frame, Mode},
+    understanding::{understand, Analyzer, Frame, Mode, Reference},
 };
 type Run<T> = Result<T, Box<dyn std::error::Error>>;
 
@@ -96,8 +96,53 @@ fn probes(model: &Analyzer, lang: usize, context: bool) -> Run<()> {
     println!("dev10 context={context} intent={hits} selected_fields={details}/6 neg_errors={neg_errors} joint={joint}");
     Ok(())
 }
+fn compare(lang: Language, rows: &[Case], groups: bool) -> Run<()> {
+    let baseline = Analyzer::open(lang)?;
+    let reference = Reference::open(lang)?;
+    println!("{lang:?} fresh={groups}");
+    for name in ["frozen", "fields_only", "roles", "reference"] {
+        let mut score = Score::default();
+        let mut sub = [Score::default(), Score::default()];
+        for (i, row) in rows.iter().enumerate() {
+            let start = Instant::now();
+            let f = match name {
+                "frozen" => baseline.parse(&row.text, false)?,
+                "fields_only" => reference.fields_only(&row.text)?,
+                _ => reference.parse(&row.text, name == "reference")?,
+            };
+            let us = start.elapsed().as_micros();
+            score.add(row, &f, us);
+            if groups {
+                sub[usize::from(i >= 35)].add(row, &f, us);
+            }
+        }
+        score.report(name);
+        if groups {
+            for (g, s) in sub.iter_mut().enumerate() {
+                s.report(&format!("{name}-{g}"));
+            }
+        }
+    }
+    Ok(())
+}
+
 fn main() -> Run<()> {
     let mode = std::env::args().nth(1);
+    if mode.as_deref() == Some("--fresh") {
+        for (lang, rows) in heldout::fresh()? {
+            compare(lang, &rows, true)?;
+        }
+        return Ok(());
+    }
+    if mode.as_deref() == Some("--reference-dev") {
+        for (lang, corpus) in [Language::Fa, Language::Nl, Language::En]
+            .into_iter()
+            .zip(yim::corpus::massive()?)
+        {
+            compare(lang, &heldout::development(lang, &corpus)?, false)?;
+        }
+        return Ok(());
+    }
     if !matches!(mode.as_deref(), None | Some("--development" | "--audit")) {
         return Err("unexpected option".into());
     }

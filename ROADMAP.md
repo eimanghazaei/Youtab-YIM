@@ -162,7 +162,7 @@ Record the split, MLM training, seed and data version.
 
 #### M05 — Intent, entity and negation training with near matches
 
-[Intent and detail diagnostics on 300 requests with frozen weights](docs/frames.md)
+[Two 300-request intent and detail diagnostics with frozen weights](docs/frames.md)
 
 [Frozen training and command evaluation](docs/mixed.md)
 

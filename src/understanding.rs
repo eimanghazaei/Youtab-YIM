@@ -1,5 +1,7 @@
 //! Text-only diagnostic frames. They carry neither permission nor executable IDs.
 mod frozen;
+mod reference;
+pub use reference::Reference;
 mod rank;
 pub use frozen::Analyzer;
 mod finance;
