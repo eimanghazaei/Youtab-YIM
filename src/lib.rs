@@ -19,5 +19,6 @@ pub mod supplement;
 pub mod tensor;
 pub mod text;
 pub mod training;
+pub mod understanding;
 pub mod unigram;
 pub mod validate;

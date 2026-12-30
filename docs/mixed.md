@@ -2,6 +2,34 @@
 
 [فارسی](mixed-FA.md)
 
+## Training snapshot at 2026-12-30T13:06:39Z
+
+The log times below are last writes on 2026-12-30 UTC. Progress counts updates through the last recorded step. Expanded begins at 500. Progress does not measure accuracy or guarantee a saved checkpoint.
+
+| Run | Source and line | Last write | Progress |
+|---|---|---|---|
+| full | `.local/full-v1.log:320` | 00:33:06Z | 2610 / 7470 = 34.94% |
+| expanded | `.local/expanded-v1.log:86` | 00:33:11Z | (1170 − 500) / 3750 = 17.87% |
+| mixed | `.local/mixed-v1.log:110` | 00:33:08Z | 930 / 250000 = 0.37% |
+| casual | `.local/casual-v1.log:75` | 00:11:34Z | 1106 |
+
+No trainer was running at inspection. Casual stays stopped with 1056 saved. Full 1500 remains the reference with SHA-256 `9ad725e580968ff2196b74f76f1c3b2378d844d98c99d075db9d67f117a48094`. All 75 inventory entries passed size and SHA-256 verification. No restart, promotion or rebuild of the three legacy release executables. Resumption requires owner approval, matching provenance, FP32 identity and a single writer.
+
+### Historical step 250 verification
+
+Use the preserved executable for this historical check. The manifest hash was verified again during inventory review. The previous evaluation lost three English casual masked-token hits and failed the regression gate. [New intent and slot measurements](frames.md) are separate.
+
+```powershell
+.\target\release\examples\mixed.exe --verify 250 0f89b4d626fc7dcab11120d67f3a120a304ab118718c9c72a4c079adc15f63c5
+```
+
+`step=250 no_regression=false promoted=false`
+
+| | fa | nl | en |
+|---|---|---|---|
+| MASSIVE | 52→52 / 400 | 51→51 / 400 | 53→53 / 394 |
+| casual | 7→7 / 371 | 3→3 / 167 | 17→14 / 213 |
+
 ## Selecting the original model
 
 Use the [previous experiment](fa-full.md) and its local inputs. On Windows x64, AMD family 25 model 80, CPU, Rust 1.99.0, compare 298 MASSIVE dev requests per language with identical masks (seed 19001). These are development results on held-out scenarios. They cannot establish final performance on unseen paraphrase families.

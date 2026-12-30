@@ -13,6 +13,11 @@ fn inspect(path: &Path) {
             continue;
         }
         assert!(!kind.is_symlink(), "symlink {}", p.display());
+        // The independent wiki importer has its own ignored Cargo output.
+        // Keep inspecting its authored sources and every checked-in generator.
+        if kind.is_dir() && p == Path::new("./tools/wiki/target") {
+            continue;
+        }
         if kind.is_dir() {
             inspect(&p);
             continue;
